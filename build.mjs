@@ -27,17 +27,17 @@ const DOWNLOADS = [
 
 const nav = (page) => {
   const item = (href, label, key) => `<a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a>`;
-  return `<header class="top"><a class="brand" href="/"><img src="/assets/logo.png" alt="">LDS <small>NaBlooLife dev hub</small></a>
+  return `<header class="top"><a class="brand" href="/"><img src="/assets/lds-mark.png" alt="">LDS <small>Legally Distinct Studios</small></a>
 <nav>${item("/", "Home", "home")}${item("/downloads.html", "Downloads", "dl")}${item("/docs/", "API docs", "docs")}${item("/docs/compiler.html", "Compiler", "comp")}</nav></header>`;
 };
-const foot = `<footer>NaBlooLife dev hub · <a href="${LINKS.repo}">Game repo</a> · <a href="${LINKS.apiRepo}">API repo</a> · Mods run with full access to the page: only load code you trust.</footer>`;
+const foot = `<footer>Legally Distinct Studios · NaBlooLife dev hub · <a href="${LINKS.repo}">Game repo</a> · <a href="${LINKS.apiRepo}">API repo</a> · Mods run with full access to the page: only load code you trust.</footer>`;
 const page = ({ title, key, body, wide }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)} · LDS</title><meta name="theme-color" content="#1d3a6b"><link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/site.css"></head>
+<title>${esc(title)} · LDS</title><meta name="theme-color" content="#000000"><link rel="icon" href="/assets/lds-mark.png"><link rel="apple-touch-icon" href="/assets/lds-mark.png"><link rel="stylesheet" href="/assets/site.css"></head>
 <body>${nav(key)}<main class="${wide ? "wide" : ""}">${body}</main>${foot}<script src="/assets/site.js"></script></body></html>`;
 
 // ---------------------------------------------------------------- home
 const home = `
-<section class="hero"><img class="logo" src="/assets/logo.png" alt="NaBlooLife">
+<section class="hero"><img class="logo" src="/assets/lds-logo.png" alt="Legally Distinct Studios">
 <h1>NaBlooLife dev hub</h1><p class="lead">Play the game, install the app, and grab everything you need to build mods.</p></section>
 
 <section><h2>Play or install</h2>
