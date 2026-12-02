@@ -36,6 +36,10 @@ details{margin-top:6px;font-size:.93rem;color:var(--dim)}summary{cursor:pointer;
 footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0;font-size:.88rem;color:var(--dim)}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--dim)}footer a:hover{color:var(--text)}
 .row[data-os].me{background:var(--soft);margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:12px;border-top-color:transparent}
 @media(max-width:600px){.item,.row{flex-direction:column;align-items:stretch;gap:12px}.btn{text-align:center}.intro{padding-top:40px}nav{gap:16px}}
+
+:root{--t-c:#7a7590;--t-s:#0a7d4f;--t-n:#b4560a;--t-k:#a21caf;--t-l:#b4560a;--t-f:#1d56c4;--t-t:#0e7490;--t-p:#3b3552;--t-o:#6b6680}
+@media(prefers-color-scheme:dark){:root{--t-c:#7d7794;--t-s:#7ee0a8;--t-n:#fbbf77;--t-k:#e0a3ff;--t-l:#fbbf77;--t-f:#8ab4ff;--t-t:#67d4e8;--t-p:#d6d0ea;--t-o:#a49dbd}}
+.t-c{color:var(--t-c);font-style:italic}.t-s{color:var(--t-s)}.t-n{color:var(--t-n)}.t-k{color:var(--t-k)}.t-l{color:var(--t-l)}.t-f{color:var(--t-f)}.t-t{color:var(--t-t)}.t-p{color:var(--t-p)}.t-o{color:var(--t-o)}
 </style></head>
 <body><header><div class="w"><a class="brand" href="../index.html"><img src="data:image/png;base64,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" alt="">Legally Distinct Studios</a>
 <nav><a href="../nabloolife/index.html">NaBlooLife</a><a href="../nabloolife/modding.html" aria-current="page">Modding</a></nav></div></header>
@@ -67,12 +71,12 @@ Everything a mod adds is tracked, so switching the mod off removes it all again.
 Custom Mod Sources keeps a snapshot of each file, so after you edit a mod, <strong>remove it and add it again</strong>.</p>
 <h3 id="3-write-your-first-mod">3. Write your first mod<a class="anchor" href="#3-write-your-first-mod" aria-label="Link to this section">#</a></h3>
 <p>Make a text file called <code>hello.js</code>:</p>
-<pre><code class="language-js">NABLOO.mod({ id: &quot;hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.menu.add({
-    id: &quot;hi&quot;,
-    title: &quot;Hello Mod&quot;,
-    text: &quot;Say hello&quot;,
-    onClick: () =&gt; m.notice(&quot;Hello!&quot;, &quot;It works!&quot;, null, true),
+<pre><code class="hl">NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;hello&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Hello Mod&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">menu</span>.<span class="t-f">add</span>({
+    id<span class="t-o">:</span> <span class="t-s">&quot;hi&quot;</span>,
+    title<span class="t-o">:</span> <span class="t-s">&quot;Hello Mod&quot;</span>,
+    text<span class="t-o">:</span> <span class="t-s">&quot;Say hello&quot;</span>,
+    onClick<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-f">notice</span>(<span class="t-s">&quot;Hello!&quot;</span>, <span class="t-s">&quot;It works!&quot;</span>, <span class="t-l">null</span>, <span class="t-l">true</span>),
   });
 });
 </code></pre>
@@ -87,9 +91,9 @@ Main Menu → Mods shows loaded mods and which game states are true right now.</
 <hr>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
 <h3 id="the-three-parts-of-a-mod">The three parts of a mod<a class="anchor" href="#the-three-parts-of-a-mod" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-js">NABLOO.mod(meta, setup);
-//         │     └─ function(m) that runs when the game is ready and each time the mod is switched on
-//         └─ { id, name, version, requires?, migrate?, switchable? }
+<pre><code class="hl">NABLOO.<span class="t-f">mod</span>(meta, setup);
+<span class="t-c">//         │     └─ function(m) that runs when the game is ready and each time the mod is switched on</span>
+<span class="t-c">//         └─ { id, name, version, requires?, migrate?, switchable? }</span>
 </code></pre>
 <ul>
 <li><strong><code>meta.id</code></strong> — required, unique, only <code>a-z 0-9 - _ .</code>. Loading the same id twice replaces the first copy.</li>
@@ -157,13 +161,13 @@ it (your own DOM nodes, intervals) should be registered with <code>m.cleanup(fn)
 <p>Each tutorial is a complete mod, saved in <a href="#downloads"><code>examples/</code></a>. Load them one at a time (or all together).</p>
 <h3 id="tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup<a class="anchor" href="#tutorial-1-a-menu-row-that-opens-a-popup" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>NABLOO.mod</code>, <code>m.menu.add</code>, <code>m.notice</code>, <code>m.game.player</code>.</p>
-<pre><code class="language-js">// Tutorial 1 — a menu row that opens a popup.
-NABLOO.mod({ id: &quot;tut-hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.menu.add({
-    id: &quot;hello&quot;,
-    title: &quot;Hello Mod&quot;,
-    text: &quot;Say hello&quot;,
-    onClick: () =&gt; m.notice(&quot;Hello!&quot;, `Hi ${m.game.player.first}, you are ${m.game.age} years old.`, null, true),
+<pre><code class="hl"><span class="t-c">// Tutorial 1 — a menu row that opens a popup.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-hello&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Hello Mod&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">menu</span>.<span class="t-f">add</span>({
+    id<span class="t-o">:</span> <span class="t-s">&quot;hello&quot;</span>,
+    title<span class="t-o">:</span> <span class="t-s">&quot;Hello Mod&quot;</span>,
+    text<span class="t-o">:</span> <span class="t-s">&quot;Say hello&quot;</span>,
+    onClick<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-f">notice</span>(<span class="t-s">&quot;Hello!&quot;</span>, <span class="t-s">`Hi ${m.game.player.first}, you are ${m.game.age} years old.`</span>, <span class="t-l">null</span>, <span class="t-l">true</span>),
   });
 });
 </code></pre>
@@ -174,16 +178,16 @@ NABLOO.mod({ id: &quot;tut-hello&quot;, name: &quot;Hello Mod&quot;, version: &q
 </ul>
 <h3 id="tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings<a class="anchor" href="#tutorial-2-reacting-to-birthdays-with-settings" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.on(&quot;age&quot;)</code>, <code>m.settings</code>, <code>m.is</code>, <code>m.game.addMoney</code>, <code>m.say</code>, <code>m.lib</code>.</p>
-<pre><code class="language-js">// Tutorial 2 — react to birthdays, with a setting the player can change.
-NABLOO.mod({ id: &quot;tut-allowance&quot;, name: &quot;Allowance&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.settings.add({ id: &quot;amount&quot;, type: &quot;number&quot;, title: &quot;Allowance&quot;, text: &quot;Dollars per birthday&quot;, default: 100, min: 0, max: 10000 });
-  m.settings.add({ id: &quot;kidsOnly&quot;, type: &quot;toggle&quot;, title: &quot;Kids only&quot;, text: &quot;Stop at 18&quot;, default: true });
+<pre><code class="hl"><span class="t-c">// Tutorial 2 — react to birthdays, with a setting the player can change.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-allowance&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Allowance&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">settings</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;amount&quot;</span>, type<span class="t-o">:</span> <span class="t-s">&quot;number&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Allowance&quot;</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Dollars per birthday&quot;</span>, <span class="t-k">default</span><span class="t-o">:</span> <span class="t-n">100</span>, min<span class="t-o">:</span> <span class="t-n">0</span>, max<span class="t-o">:</span> <span class="t-n">10000</span> });
+  m.<span class="t-p">settings</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;kidsOnly&quot;</span>, type<span class="t-o">:</span> <span class="t-s">&quot;toggle&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Kids only&quot;</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Stop at 18&quot;</span>, <span class="t-k">default</span><span class="t-o">:</span> <span class="t-l">true</span> });
 
-  m.on(&quot;age&quot;, ({ age }) =&gt; {
-    if (m.settings.get(&quot;kidsOnly&quot;) &amp;&amp; m.is.adult) return;
-    const amount = m.settings.get(&quot;amount&quot;);
-    m.game.addMoney(amount);
-    m.say(`&lt;i&gt;My parents gave me ${m.lib.usd(amount)} for turning ${m.lib.ordinal(age)}.&lt;/i&gt;`);
+  m.<span class="t-f">on</span>(<span class="t-s">&quot;age&quot;</span>, ({ age }) <span class="t-o">=&gt;</span> {
+    <span class="t-k">if</span> (m.<span class="t-p">settings</span>.<span class="t-f">get</span>(<span class="t-s">&quot;kidsOnly&quot;</span>) <span class="t-o">&amp;&amp;</span> m.<span class="t-p">is</span>.<span class="t-p">adult</span>) <span class="t-k">return</span>;
+    <span class="t-k">const</span> amount <span class="t-o">=</span> m.<span class="t-p">settings</span>.<span class="t-f">get</span>(<span class="t-s">&quot;amount&quot;</span>);
+    m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(amount);
+    m.<span class="t-f">say</span>(<span class="t-s">`&lt;i&gt;My parents gave me ${m.lib.usd(amount)} for turning ${m.lib.ordinal(age)}.&lt;/i&gt;`</span>);
   });
 });
 </code></pre>
@@ -197,20 +201,20 @@ a screen where the player edits the values. Types: <code>toggle</code>, <code>nu
 </ul>
 <h3 id="tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices<a class="anchor" href="#tutorial-3-a-random-life-event-with-choices" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.events.add</code>, <code>chance</code>, <code>when</code>, choice <code>effect</code>/<code>run</code>/<code>result</code>.</p>
-<pre><code class="language-js">// Tutorial 3 — a random life event with choices, plus a state gate.
-NABLOO.mod({ id: &quot;tut-event&quot;, name: &quot;Street Events&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.events.add({
-    id: &quot;stray-dog&quot;,
-    title: &quot;Stray Dog&quot;,
-    tag: &quot;Event&quot;,
-    text: &quot;A hungry stray dog follows you home.&quot;,
-    minAge: 8,
-    chance: 0.12,
-    when: ({ state }) =&gt; !m.is.inPrison &amp;&amp; state.money &gt; 50,
-    choices: [
-      { label: &quot;Feed it&quot;, effect: { money: -20, stats: { Happiness: 6 } }, log: &quot;I fed a stray dog.&quot; },
-      { label: &quot;Shoo it away&quot;, effect: { stats: { Happiness: -3 } }, result: &quot;The dog whimpers and runs off.&quot; },
-      { label: &quot;Adopt it&quot;, when: () =&gt; m.is.adult, run: () =&gt; m.game.addMoney(-200, &quot;Dog supplies&quot;), result: &quot;You have a new best friend.&quot; },
+<pre><code class="hl"><span class="t-c">// Tutorial 3 — a random life event with choices, plus a state gate.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-event&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Street Events&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">events</span>.<span class="t-f">add</span>({
+    id<span class="t-o">:</span> <span class="t-s">&quot;stray-dog&quot;</span>,
+    title<span class="t-o">:</span> <span class="t-s">&quot;Stray Dog&quot;</span>,
+    tag<span class="t-o">:</span> <span class="t-s">&quot;Event&quot;</span>,
+    text<span class="t-o">:</span> <span class="t-s">&quot;A hungry stray dog follows you home.&quot;</span>,
+    minAge<span class="t-o">:</span> <span class="t-n">8</span>,
+    chance<span class="t-o">:</span> <span class="t-n">0.12</span>,
+    when<span class="t-o">:</span> ({ state }) <span class="t-o">=&gt;</span> <span class="t-o">!</span>m.<span class="t-p">is</span>.<span class="t-p">inPrison</span> <span class="t-o">&amp;&amp;</span> state.<span class="t-p">money</span> <span class="t-o">&gt;</span> <span class="t-n">50</span>,
+    choices<span class="t-o">:</span> [
+      { label<span class="t-o">:</span> <span class="t-s">&quot;Feed it&quot;</span>, effect<span class="t-o">:</span> { money<span class="t-o">:</span> <span class="t-o">-</span><span class="t-n">20</span>, stats<span class="t-o">:</span> { <span class="t-t">Happiness</span><span class="t-o">:</span> <span class="t-n">6</span> } }, log<span class="t-o">:</span> <span class="t-s">&quot;I fed a stray dog.&quot;</span> },
+      { label<span class="t-o">:</span> <span class="t-s">&quot;Shoo it away&quot;</span>, effect<span class="t-o">:</span> { stats<span class="t-o">:</span> { <span class="t-t">Happiness</span><span class="t-o">:</span> <span class="t-o">-</span><span class="t-n">3</span> } }, result<span class="t-o">:</span> <span class="t-s">&quot;The dog whimpers and runs off.&quot;</span> },
+      { label<span class="t-o">:</span> <span class="t-s">&quot;Adopt it&quot;</span>, when<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-p">is</span>.<span class="t-p">adult</span>, run<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(<span class="t-o">-</span><span class="t-n">200</span>, <span class="t-s">&quot;Dog supplies&quot;</span>), result<span class="t-o">:</span> <span class="t-s">&quot;You have a new best friend.&quot;</span> },
     ],
   });
 });
@@ -229,22 +233,22 @@ random roll beats <code>chance</code> (0–1; or a function <code>({state, age})
 </ul>
 <h3 id="tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state<a class="anchor" href="#tutorial-4-a-custom-stat-an-achievement-and-your-own-state" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.stats</code>, <code>m.defineState</code>, <code>m.achievements</code>, <code>m.has</code>, the <code>state:&lt;name&gt;</code> event.</p>
-<pre><code class="language-js">// Tutorial 4 — a custom stat, an achievement and your own boolean state.
-NABLOO.mod({ id: &quot;tut-karma&quot;, name: &quot;Karma&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.stats.define({ id: &quot;karma&quot;, name: &quot;Karma&quot;, start: 50, color: &quot;#a855f7&quot; });
-  m.defineState(&quot;saint&quot;, () =&gt; m.stats.get(&quot;karma&quot;) &gt;= 90);
-  m.defineState(&quot;sinner&quot;, () =&gt; m.stats.get(&quot;karma&quot;) &lt;= 10);
+<pre><code class="hl"><span class="t-c">// Tutorial 4 — a custom stat, an achievement and your own boolean state.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-karma&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Karma&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">stats</span>.<span class="t-f">define</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;karma&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Karma&quot;</span>, start<span class="t-o">:</span> <span class="t-n">50</span>, color<span class="t-o">:</span> <span class="t-s">&quot;#a855f7&quot;</span> });
+  m.<span class="t-f">defineState</span>(<span class="t-s">&quot;saint&quot;</span>, () <span class="t-o">=&gt;</span> m.<span class="t-p">stats</span>.<span class="t-f">get</span>(<span class="t-s">&quot;karma&quot;</span>) <span class="t-o">&gt;=</span> <span class="t-n">90</span>);
+  m.<span class="t-f">defineState</span>(<span class="t-s">&quot;sinner&quot;</span>, () <span class="t-o">=&gt;</span> m.<span class="t-p">stats</span>.<span class="t-f">get</span>(<span class="t-s">&quot;karma&quot;</span>) <span class="t-o">&lt;=</span> <span class="t-n">10</span>);
 
-  m.achievements.add({ id: &quot;saint&quot;, title: &quot;Saint&quot;, text: &quot;Reach 90 Karma&quot;, when: () =&gt; m.is.saint });
+  m.<span class="t-p">achievements</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;saint&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Saint&quot;</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Reach 90 Karma&quot;</span>, when<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-p">is</span>.<span class="t-p">saint</span> });
 
-  m.menu.add({ id: &quot;karma&quot;, title: &quot;Karma&quot;, text: () =&gt; `Right now: ${m.stats.get(&quot;karma&quot;)}`, onClick: m.stats.open });
+  m.<span class="t-p">menu</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;karma&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Karma&quot;</span>, text<span class="t-o">:</span> () <span class="t-o">=&gt;</span> <span class="t-s">`Right now: ${m.stats.get(&quot;karma&quot;)}`</span>, onClick<span class="t-o">:</span> m.<span class="t-p">stats</span>.<span class="t-p">open</span> });
 
-  // good deeds when you&#39;re happy and healthy, bad ones when you&#39;re in trouble
-  m.on(&quot;age&quot;, () =&gt; {
-    if (m.has(&quot;happy&quot;, &quot;healthy&quot;)) m.stats.add(&quot;karma&quot;, m.lib.rint(0, 4));
-    if (m.is.hasRecord) m.stats.add(&quot;karma&quot;, -m.lib.rint(1, 5));
+  <span class="t-c">// good deeds when you're happy and healthy, bad ones when you're in trouble</span>
+  m.<span class="t-f">on</span>(<span class="t-s">&quot;age&quot;</span>, () <span class="t-o">=&gt;</span> {
+    <span class="t-k">if</span> (m.<span class="t-f">has</span>(<span class="t-s">&quot;happy&quot;</span>, <span class="t-s">&quot;healthy&quot;</span>)) m.<span class="t-p">stats</span>.<span class="t-f">add</span>(<span class="t-s">&quot;karma&quot;</span>, m.<span class="t-p">lib</span>.<span class="t-f">rint</span>(<span class="t-n">0</span>, <span class="t-n">4</span>));
+    <span class="t-k">if</span> (m.<span class="t-p">is</span>.<span class="t-p">hasRecord</span>) m.<span class="t-p">stats</span>.<span class="t-f">add</span>(<span class="t-s">&quot;karma&quot;</span>, <span class="t-o">-</span>m.<span class="t-p">lib</span>.<span class="t-f">rint</span>(<span class="t-n">1</span>, <span class="t-n">5</span>));
   });
-  m.on(&quot;state:saint&quot;, ({ value }) =&gt; value &amp;&amp; m.ui.toast(&quot;You feel at peace.&quot;));
+  m.<span class="t-f">on</span>(<span class="t-s">&quot;state:saint&quot;</span>, ({ value }) <span class="t-o">=&gt;</span> value <span class="t-o">&amp;&amp;</span> m.<span class="t-p">ui</span>.<span class="t-f">toast</span>(<span class="t-s">&quot;You feel at peace.&quot;</span>));
 });
 </code></pre>
 <ul>
@@ -257,54 +261,54 @@ achievement banner once. Achievements persist across lives.</li>
 </ul>
 <h3 id="tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects<a class="anchor" href="#tutorial-5-a-shop-screen-with-inventory-and-delayed-effects" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>ui.screen</code>, <code>m.inventory</code>, <code>m.life</code>, <code>m.later</code> / <code>m.onLater</code>, <code>m.command</code>.</p>
-<pre><code class="language-js">// Tutorial 5 — a screen with a shop, an inventory and a delayed effect.
-NABLOO.mod({ id: &quot;tut-shop&quot;, name: &quot;Lucky Shop&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  const ITEMS = [
-    { id: &quot;charm&quot;, name: &quot;Lucky Charm&quot;, price: 250, text: &quot;Wear it to feel lucky for 3 years&quot; },
-    { id: &quot;tonic&quot;, name: &quot;Health Tonic&quot;, price: 80, text: &quot;Drink it: +10 Health&quot; },
+<pre><code class="hl"><span class="t-c">// Tutorial 5 — a screen with a shop, an inventory and a delayed effect.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-shop&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Lucky Shop&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  <span class="t-k">const</span> ITEMS <span class="t-o">=</span> [
+    { id<span class="t-o">:</span> <span class="t-s">&quot;charm&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Lucky Charm&quot;</span>, price<span class="t-o">:</span> <span class="t-n">250</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Wear it to feel lucky for 3 years&quot;</span> },
+    { id<span class="t-o">:</span> <span class="t-s">&quot;tonic&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Health Tonic&quot;</span>, price<span class="t-o">:</span> <span class="t-n">80</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Drink it: +10 Health&quot;</span> },
   ];
 
-  function open() {
-    m.api.ui.screen({
-      title: &quot;LUCKY SHOP&quot;,
-      sub: `Cash: ${m.lib.usd(m.game.money)}`,
-      sections: [
+  <span class="t-k">function</span> <span class="t-f">open</span>() {
+    m.<span class="t-p">api</span>.<span class="t-p">ui</span>.<span class="t-f">screen</span>({
+      title<span class="t-o">:</span> <span class="t-s">&quot;LUCKY SHOP&quot;</span>,
+      sub<span class="t-o">:</span> <span class="t-s">`Cash: ${m.lib.usd(m.game.money)}`</span>,
+      sections<span class="t-o">:</span> [
         {
-          title: &quot;For sale&quot;,
-          rows: ITEMS.map((it) =&gt; ({
-            title: `${it.name} — ${m.lib.usd(it.price)}`,
-            text: `${it.text} (you own ${m.inventory.count(it.id)})`,
-            disabled: m.game.money &lt; it.price,
-            onClick: () =&gt; buy(it),
+          title<span class="t-o">:</span> <span class="t-s">&quot;For sale&quot;</span>,
+          rows<span class="t-o">:</span> ITEMS.<span class="t-f">map</span>((it) <span class="t-o">=&gt;</span> ({
+            title<span class="t-o">:</span> <span class="t-s">`${it.name} — ${m.lib.usd(it.price)}`</span>,
+            text<span class="t-o">:</span> <span class="t-s">`${it.text} (you own ${m.inventory.count(it.id)})`</span>,
+            disabled<span class="t-o">:</span> m.<span class="t-p">game</span>.<span class="t-p">money</span> <span class="t-o">&lt;</span> it.<span class="t-p">price</span>,
+            onClick<span class="t-o">:</span> () <span class="t-o">=&gt;</span> <span class="t-f">buy</span>(it),
           })),
         },
-        { title: &quot;Your things&quot;, rows: [{ title: &quot;Use a Lucky Charm&quot;, text: `${m.inventory.count(&quot;charm&quot;)} owned`, onClick: useCharm }] },
+        { title<span class="t-o">:</span> <span class="t-s">&quot;Your things&quot;</span>, rows<span class="t-o">:</span> [{ title<span class="t-o">:</span> <span class="t-s">&quot;Use a Lucky Charm&quot;</span>, text<span class="t-o">:</span> <span class="t-s">`${m.inventory.count(&quot;charm&quot;)} owned`</span>, onClick<span class="t-o">:</span> useCharm }] },
       ],
     });
   }
 
-  function buy(it) {
-    if (m.game.money &lt; it.price) return m.ui.toast(&quot;Not enough money&quot;);
-    m.game.addMoney(-it.price);
-    if (it.id === &quot;tonic&quot;) m.game.addStat(&quot;Health&quot;, 10); // used straight away
-    else m.inventory.add(it.id);
-    m.ui.toast(`Bought ${it.name}`);
-    open(); // redraw with new numbers
+  <span class="t-k">function</span> <span class="t-f">buy</span>(it) {
+    <span class="t-k">if</span> (m.<span class="t-p">game</span>.<span class="t-p">money</span> <span class="t-o">&lt;</span> it.<span class="t-p">price</span>) <span class="t-k">return</span> m.<span class="t-p">ui</span>.<span class="t-f">toast</span>(<span class="t-s">&quot;Not enough money&quot;</span>);
+    m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(<span class="t-o">-</span>it.<span class="t-p">price</span>);
+    <span class="t-k">if</span> (it.<span class="t-p">id</span> <span class="t-o">===</span> <span class="t-s">&quot;tonic&quot;</span>) m.<span class="t-p">game</span>.<span class="t-f">addStat</span>(<span class="t-s">&quot;Health&quot;</span>, <span class="t-n">10</span>); <span class="t-c">// used straight away</span>
+    <span class="t-k">else</span> m.<span class="t-p">inventory</span>.<span class="t-f">add</span>(it.<span class="t-p">id</span>);
+    m.<span class="t-p">ui</span>.<span class="t-f">toast</span>(<span class="t-s">`Bought ${it.name}`</span>);
+    <span class="t-f">open</span>(); <span class="t-c">// redraw with new numbers</span>
   }
 
-  function useCharm() {
-    if (!m.inventory.remove(&quot;charm&quot;)) return m.ui.toast(&quot;You have no charm&quot;);
-    m.life.set(&quot;lucky&quot;, true);
-    m.later(3, &quot;charm-fades&quot;); // survives save/load
-    open();
+  <span class="t-k">function</span> <span class="t-f">useCharm</span>() {
+    <span class="t-k">if</span> (<span class="t-o">!</span>m.<span class="t-p">inventory</span>.<span class="t-f">remove</span>(<span class="t-s">&quot;charm&quot;</span>)) <span class="t-k">return</span> m.<span class="t-p">ui</span>.<span class="t-f">toast</span>(<span class="t-s">&quot;You have no charm&quot;</span>);
+    m.<span class="t-p">life</span>.<span class="t-f">set</span>(<span class="t-s">&quot;lucky&quot;</span>, <span class="t-l">true</span>);
+    m.<span class="t-f">later</span>(<span class="t-n">3</span>, <span class="t-s">&quot;charm-fades&quot;</span>); <span class="t-c">// survives save/load</span>
+    <span class="t-f">open</span>();
   }
-  m.onLater(&quot;charm-fades&quot;, () =&gt; (m.life.set(&quot;lucky&quot;, false), m.say(&quot;&lt;i&gt;My lucky charm stopped working.&lt;/i&gt;&quot;)));
+  m.<span class="t-f">onLater</span>(<span class="t-s">&quot;charm-fades&quot;</span>, () <span class="t-o">=&gt;</span> (m.<span class="t-p">life</span>.<span class="t-f">set</span>(<span class="t-s">&quot;lucky&quot;</span>, <span class="t-l">false</span>), m.<span class="t-f">say</span>(<span class="t-s">&quot;&lt;i&gt;My lucky charm stopped working.&lt;/i&gt;&quot;</span>)));
 
-  // lucky people sometimes find money
-  m.on(&quot;age&quot;, () =&gt; m.life.get(&quot;lucky&quot;, false) &amp;&amp; m.lib.chance(0.5) &amp;&amp; m.game.addMoney(m.lib.rint(50, 400), &quot;Lucky find&quot;));
+  <span class="t-c">// lucky people sometimes find money</span>
+  m.<span class="t-f">on</span>(<span class="t-s">&quot;age&quot;</span>, () <span class="t-o">=&gt;</span> m.<span class="t-p">life</span>.<span class="t-f">get</span>(<span class="t-s">&quot;lucky&quot;</span>, <span class="t-l">false</span>) <span class="t-o">&amp;&amp;</span> m.<span class="t-p">lib</span>.<span class="t-f">chance</span>(<span class="t-n">0.5</span>) <span class="t-o">&amp;&amp;</span> m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(m.<span class="t-p">lib</span>.<span class="t-f">rint</span>(<span class="t-n">50</span>, <span class="t-n">400</span>), <span class="t-s">&quot;Lucky find&quot;</span>));
 
-  m.menu.add({ id: &quot;shop&quot;, title: &quot;Lucky Shop&quot;, text: &quot;Buy charms and tonics&quot;, onClick: open });
-  m.command(&quot;shop&quot;, () =&gt; open(), &quot;open the shop&quot;);
+  m.<span class="t-p">menu</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;shop&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Lucky Shop&quot;</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Buy charms and tonics&quot;</span>, onClick<span class="t-o">:</span> open });
+  m.<span class="t-f">command</span>(<span class="t-s">&quot;shop&quot;</span>, () <span class="t-o">=&gt;</span> <span class="t-f">open</span>(), <span class="t-s">&quot;open the shop&quot;</span>);
 });
 </code></pre>
 <ul>
@@ -317,19 +321,19 @@ Register the handler (<code>onLater</code>) in <code>setup</code> so it exists a
 </ul>
 <h3 id="tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code<a class="anchor" href="#tutorial-6-two-mods-sharing-code" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.share</code>, <code>NABLOO.whenMod</code>, <code>meta.requires</code>.</p>
-<pre><code class="language-js">// Tutorial 6 — two mods working together. Load this file once; it defines both.
-NABLOO.mod({ id: &quot;tut-lib&quot;, name: &quot;Bonus Library&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  // share code other mods can call
-  m.share({
-    payBonus: (amount, why) =&gt; (m.game.addMoney(amount, why), m.ui.toast(`+${m.lib.usd(amount)}`)),
-    luckyYear: () =&gt; m.lib.chance(0.25),
+<pre><code class="hl"><span class="t-c">// Tutorial 6 — two mods working together. Load this file once; it defines both.</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-lib&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Bonus Library&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  <span class="t-c">// share code other mods can call</span>
+  m.<span class="t-f">share</span>({
+    payBonus<span class="t-o">:</span> (amount, why) <span class="t-o">=&gt;</span> (m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(amount, why), m.<span class="t-p">ui</span>.<span class="t-f">toast</span>(<span class="t-s">`+${m.lib.usd(amount)}`</span>)),
+    luckyYear<span class="t-o">:</span> () <span class="t-o">=&gt;</span> m.<span class="t-p">lib</span>.<span class="t-f">chance</span>(<span class="t-n">0.25</span>),
   });
 });
 
-NABLOO.mod({ id: &quot;tut-user&quot;, name: &quot;Bonus User&quot;, version: &quot;1.0.0&quot;, requires: [&quot;tut-lib&quot;] }, (m) =&gt; {
-  // wait until the other mod has shared its code, even if it loads later
-  m.api.whenMod(&quot;tut-lib&quot;, (lib) =&gt; {
-    m.on(&quot;age&quot;, () =&gt; lib.luckyYear() &amp;&amp; lib.payBonus(500, &quot;Lucky year&quot;));
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-user&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Bonus User&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span>, requires<span class="t-o">:</span> [<span class="t-s">&quot;tut-lib&quot;</span>] }, (m) <span class="t-o">=&gt;</span> {
+  <span class="t-c">// wait until the other mod has shared its code, even if it loads later</span>
+  m.<span class="t-p">api</span>.<span class="t-f">whenMod</span>(<span class="t-s">&quot;tut-lib&quot;</span>, (lib) <span class="t-o">=&gt;</span> {
+    m.<span class="t-f">on</span>(<span class="t-s">&quot;age&quot;</span>, () <span class="t-o">=&gt;</span> lib.<span class="t-f">luckyYear</span>() <span class="t-o">&amp;&amp;</span> lib.<span class="t-f">payBonus</span>(<span class="t-n">500</span>, <span class="t-s">&quot;Lucky year&quot;</span>));
   });
 });
 </code></pre>
@@ -338,23 +342,23 @@ whichever mod loaded first. <code>NABLOO.use(id)</code> returns it directly (or 
 people&#39;s mods depend on, and bump <code>meta.version</code> when you change it.</p>
 <h3 id="tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function<a class="anchor" href="#tutorial-7-an-activities-entry-and-wrapping-a-game-function" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.activities.add</code>, <code>m.wrap</code>.</p>
-<pre><code class="language-js">// Tutorial 7 — an Activities entry, and changing how the game behaves with wrap().
-NABLOO.mod({ id: &quot;tut-wrap&quot;, name: &quot;Popup Logger&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
-  m.activities.add({
-    id: &quot;meditate&quot;,
-    title: &quot;Meditate&quot;,
-    text: &quot;Calm your mind&quot;,
-    minAge: 10,
-    onClick: () =&gt; (m.game.addStat(&quot;Happiness&quot;, m.lib.rint(2, 6)), m.notice(&quot;Meditate&quot;, &quot;You feel calmer.&quot;, null, true)),
+<pre><code class="hl"><span class="t-c">// Tutorial 7 — an Activities entry, and changing how the game behaves with wrap().</span>
+NABLOO.<span class="t-f">mod</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;tut-wrap&quot;</span>, name<span class="t-o">:</span> <span class="t-s">&quot;Popup Logger&quot;</span>, version<span class="t-o">:</span> <span class="t-s">&quot;1.0.0&quot;</span> }, (m) <span class="t-o">=&gt;</span> {
+  m.<span class="t-p">activities</span>.<span class="t-f">add</span>({
+    id<span class="t-o">:</span> <span class="t-s">&quot;meditate&quot;</span>,
+    title<span class="t-o">:</span> <span class="t-s">&quot;Meditate&quot;</span>,
+    text<span class="t-o">:</span> <span class="t-s">&quot;Calm your mind&quot;</span>,
+    minAge<span class="t-o">:</span> <span class="t-n">10</span>,
+    onClick<span class="t-o">:</span> () <span class="t-o">=&gt;</span> (m.<span class="t-p">game</span>.<span class="t-f">addStat</span>(<span class="t-s">&quot;Happiness&quot;</span>, m.<span class="t-p">lib</span>.<span class="t-f">rint</span>(<span class="t-n">2</span>, <span class="t-n">6</span>)), m.<span class="t-f">notice</span>(<span class="t-s">&quot;Meditate&quot;</span>, <span class="t-s">&quot;You feel calmer.&quot;</span>, <span class="t-l">null</span>, <span class="t-l">true</span>)),
   });
 
-  // wrap a game function: orig is the original. Call it (or don&#39;t), and change args or the result.
-  // Here we only watch: log every popup the game shows, then show it as normal.
-  m.wrap(&quot;notice&quot;, (orig, title, text, ...rest) =&gt; {
-    if (m.settings.get(&quot;logPopups&quot;)) m.log(&quot;popup:&quot;, title);
-    return orig(title, text, ...rest);
+  <span class="t-c">// wrap a game function: orig is the original. Call it (or don't), and change args or the result.</span>
+  <span class="t-c">// Here we only watch: log every popup the game shows, then show it as normal.</span>
+  m.<span class="t-f">wrap</span>(<span class="t-s">&quot;notice&quot;</span>, (orig, title, text, ...<span class="t-p">rest</span>) <span class="t-o">=&gt;</span> {
+    <span class="t-k">if</span> (m.<span class="t-p">settings</span>.<span class="t-f">get</span>(<span class="t-s">&quot;logPopups&quot;</span>)) m.<span class="t-f">log</span>(<span class="t-s">&quot;popup:&quot;</span>, title);
+    <span class="t-k">return</span> <span class="t-f">orig</span>(title, text, ...<span class="t-p">rest</span>);
   });
-  m.settings.add({ id: &quot;logPopups&quot;, type: &quot;toggle&quot;, title: &quot;Log popups&quot;, text: &quot;Print popup titles to the console&quot;, default: true });
+  m.<span class="t-p">settings</span>.<span class="t-f">add</span>({ id<span class="t-o">:</span> <span class="t-s">&quot;logPopups&quot;</span>, type<span class="t-o">:</span> <span class="t-s">&quot;toggle&quot;</span>, title<span class="t-o">:</span> <span class="t-s">&quot;Log popups&quot;</span>, text<span class="t-o">:</span> <span class="t-s">&quot;Print popup titles to the console&quot;</span>, <span class="t-k">default</span><span class="t-o">:</span> <span class="t-l">true</span> });
 });
 </code></pre>
 <ul>
@@ -621,29 +625,29 @@ Wrap with care: always pass the arguments on and return the original&#39;s resul
 </tbody></table>
 <p><code>money</code> / <code>stat</code> / <code>state</code> events are checked whenever the game redraws its stats, so several quick changes may arrive as one.</p>
 <h3 id="life-event-definition">Life event definition<a class="anchor" href="#life-event-definition" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-js">m.events.add({
-  id: &quot;…&quot;,                // unique in your mod
-  title: &quot;…&quot;,
-  text: &quot;…&quot;,              // string or (ctx) =&gt; string
-  tag: &quot;Event&quot;, icon: &quot;emoji/1f45b.png&quot;, brick: false, green: false,
-  minAge: 0, maxAge: 120,
-  chance: 0.15,           // 0–1 per birthday, or ({state, age}) =&gt; 0–1
-  when: ({ state, age }) =&gt; true,
-  once: true,
-  choices: [{ label, effect: { money, stats }, log, result, run(ctx), when(ctx) }],
+<pre><code class="hl">m.<span class="t-p">events</span>.<span class="t-f">add</span>({
+  id<span class="t-o">:</span> <span class="t-s">&quot;…&quot;</span>,                <span class="t-c">// unique in your mod</span>
+  title<span class="t-o">:</span> <span class="t-s">&quot;…&quot;</span>,
+  text<span class="t-o">:</span> <span class="t-s">&quot;…&quot;</span>,              <span class="t-c">// string or (ctx) =&gt; string</span>
+  tag<span class="t-o">:</span> <span class="t-s">&quot;Event&quot;</span>, icon<span class="t-o">:</span> <span class="t-s">&quot;emoji/1f45b.png&quot;</span>, brick<span class="t-o">:</span> <span class="t-l">false</span>, green<span class="t-o">:</span> <span class="t-l">false</span>,
+  minAge<span class="t-o">:</span> <span class="t-n">0</span>, maxAge<span class="t-o">:</span> <span class="t-n">120</span>,
+  chance<span class="t-o">:</span> <span class="t-n">0.15</span>,           <span class="t-c">// 0–1 per birthday, or ({state, age}) =&gt; 0–1</span>
+  when<span class="t-o">:</span> ({ state, age }) <span class="t-o">=&gt;</span> <span class="t-l">true</span>,
+  once<span class="t-o">:</span> <span class="t-l">true</span>,
+  choices<span class="t-o">:</span> [{ label, effect<span class="t-o">:</span> { money, stats }, log, result, <span class="t-f">run</span>(ctx), <span class="t-f">when</span>(ctx) }],
 });
 </code></pre>
 <p>Without <code>choices</code> the event shows a single OK button.</p>
 <h3 id="settings-definition">Settings definition<a class="anchor" href="#settings-definition" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-js">m.settings.add({ id, type: &quot;toggle&quot; | &quot;number&quot; | &quot;choice&quot; | &quot;text&quot;, title, text, default,
-                 min, max,                        // number
-                 options: [&quot;a&quot;, &quot;b&quot;] /* or [{ value, label }] */,   // choice
-                 onChange: (value, old) =&gt; {} });
+<pre><code class="hl">m.<span class="t-p">settings</span>.<span class="t-f">add</span>({ id, type<span class="t-o">:</span> <span class="t-s">&quot;toggle&quot;</span> | <span class="t-s">&quot;number&quot;</span> | <span class="t-s">&quot;choice&quot;</span> | <span class="t-s">&quot;text&quot;</span>, title, text, <span class="t-k">default</span>,
+                 min, max,                        <span class="t-c">// number</span>
+                 options<span class="t-o">:</span> [<span class="t-s">&quot;a&quot;</span>, <span class="t-s">&quot;b&quot;</span>] <span class="t-c">/* or [{ value, label }] */</span>,   <span class="t-c">// choice</span>
+                 onChange<span class="t-o">:</span> (value, old) <span class="t-o">=&gt;</span> {} });
 </code></pre>
 <p>Tapping a toggle flips it, a choice cycles to the next option, number/text open an input dialog.</p>
 <h3 id="custom-stat-and-achievement-definitions">Custom stat and achievement definitions<a class="anchor" href="#custom-stat-and-achievement-definitions" aria-label="Link to this section">#</a></h3>
-<pre><code class="language-js">m.stats.define({ id, name, start: 50, min: 0, max: 100, color: &quot;#a855f7&quot; });
-m.achievements.add({ id, title, text, when: ({ state, age, is }) =&gt; bool });   // omit `when` to unlock by hand
+<pre><code class="hl">m.<span class="t-p">stats</span>.<span class="t-f">define</span>({ id, name, start<span class="t-o">:</span> <span class="t-n">50</span>, min<span class="t-o">:</span> <span class="t-n">0</span>, max<span class="t-o">:</span> <span class="t-n">100</span>, color<span class="t-o">:</span> <span class="t-s">&quot;#a855f7&quot;</span> });
+m.<span class="t-p">achievements</span>.<span class="t-f">add</span>({ id, title, text, when<span class="t-o">:</span> ({ state, age, is }) <span class="t-o">=&gt;</span> bool });   <span class="t-c">// omit `when` to unlock by hand</span>
 </code></pre>
 <h3 id="game"><code>game</code><a class="anchor" href="#game" aria-label="Link to this section">#</a></h3>
 <table>
@@ -816,33 +820,33 @@ Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt;
 <hr>
 <h2 id="recipes">Recipes<a class="anchor" href="#recipes" aria-label="Link to this section">#</a></h2>
 <p><strong>Do something only once per life</strong></p>
-<pre><code class="language-js">if (!m.life.get(&quot;done&quot;)) { m.life.set(&quot;done&quot;, true); /* … */ }
+<pre><code class="hl"><span class="t-k">if</span> (<span class="t-o">!</span>m.<span class="t-p">life</span>.<span class="t-f">get</span>(<span class="t-s">&quot;done&quot;</span>)) { m.<span class="t-p">life</span>.<span class="t-f">set</span>(<span class="t-s">&quot;done&quot;</span>, <span class="t-l">true</span>); <span class="t-c">/* … */</span> }
 </code></pre>
 <p><strong>Count something across all lives</strong></p>
-<pre><code class="language-js">m.store.set(&quot;runs&quot;, m.store.get(&quot;runs&quot;, 0) + 1);
+<pre><code class="hl">m.<span class="t-p">store</span>.<span class="t-f">set</span>(<span class="t-s">&quot;runs&quot;</span>, m.<span class="t-p">store</span>.<span class="t-f">get</span>(<span class="t-s">&quot;runs&quot;</span>, <span class="t-n">0</span>) <span class="t-o">+</span> <span class="t-n">1</span>);
 </code></pre>
 <p><strong>Weighted random outcome</strong></p>
-<pre><code class="language-js">const r = m.lib.weighted([{ t: &quot;win&quot;, w: 1 }, { t: &quot;lose&quot;, w: 3 }], &quot;w&quot;);
+<pre><code class="hl"><span class="t-k">const</span> r <span class="t-o">=</span> m.<span class="t-p">lib</span>.<span class="t-f">weighted</span>([{ t<span class="t-o">:</span> <span class="t-s">&quot;win&quot;</span>, w<span class="t-o">:</span> <span class="t-n">1</span> }, { t<span class="t-o">:</span> <span class="t-s">&quot;lose&quot;</span>, w<span class="t-o">:</span> <span class="t-n">3</span> }], <span class="t-s">&quot;w&quot;</span>);
 </code></pre>
 <p><strong>Confirm before spending</strong></p>
-<pre><code class="language-js">if (await m.ui.yesNo(&quot;Buy it?&quot;, `This costs ${m.lib.usd(500)}.`)) m.game.addMoney(-500);
+<pre><code class="hl"><span class="t-k">if</span> (<span class="t-k">await</span> m.<span class="t-p">ui</span>.<span class="t-f">yesNo</span>(<span class="t-s">&quot;Buy it?&quot;</span>, <span class="t-s">`This costs ${m.lib.usd(500)}.`</span>)) m.<span class="t-p">game</span>.<span class="t-f">addMoney</span>(<span class="t-o">-</span><span class="t-n">500</span>);
 </code></pre>
 <p>(Put <code>async</code> before the function that uses <code>await</code>.)</p>
 <p><strong>React to a specific milestone</strong></p>
-<pre><code class="language-js">m.on(&quot;state:millionaire&quot;, ({ value }) =&gt; value &amp;&amp; m.say(&quot;&lt;b&gt;I made my first million.&lt;/b&gt;&quot;));
+<pre><code class="hl">m.<span class="t-f">on</span>(<span class="t-s">&quot;state:millionaire&quot;</span>, ({ value }) <span class="t-o">=&gt;</span> value <span class="t-o">&amp;&amp;</span> m.<span class="t-f">say</span>(<span class="t-s">&quot;&lt;b&gt;I made my first million.&lt;/b&gt;&quot;</span>));
 </code></pre>
 <p><strong>Run code once the game has loaded even outside a mod</strong></p>
-<pre><code class="language-js">NABLOO.ready(() =&gt; console.log(&quot;game is up&quot;));
+<pre><code class="hl">NABLOO.<span class="t-f">ready</span>(() <span class="t-o">=&gt;</span> console.<span class="t-f">log</span>(<span class="t-s">&quot;game is up&quot;</span>));
 </code></pre>
 <p><strong>Add your own styling</strong></p>
-<pre><code class="language-js">m.css(&quot;.my-badge{background:var(--blue);color:#fff;border-radius:8px;padding:2px 6px}&quot;);
+<pre><code class="hl">m.<span class="t-f">css</span>(<span class="t-s">&quot;.my-badge{background:var(--blue);color:#fff;border-radius:8px;padding:2px 6px}&quot;</span>);
 </code></pre>
 <p>The game exposes theme variables such as <code>--blue</code>, <code>--green</code>, <code>--red</code>; dark mode adds <code>.phone.dark</code>.</p>
 <p><strong>Show a custom screen and come back to the menu</strong></p>
-<pre><code class="language-js">m.api.ui.screen({ title: &quot;MY SCREEN&quot;, back: () =&gt; openMainMenu(), sections: [] });
+<pre><code class="hl">m.<span class="t-p">api</span>.<span class="t-p">ui</span>.<span class="t-f">screen</span>({ title<span class="t-o">:</span> <span class="t-s">&quot;MY SCREEN&quot;</span>, back<span class="t-o">:</span> () <span class="t-o">=&gt;</span> <span class="t-f">openMainMenu</span>(), sections<span class="t-o">:</span> [] });
 </code></pre>
 <p><strong>Make a mod optional for another mod</strong></p>
-<pre><code class="language-js">if (NABLOO.has(&quot;some-mod&quot;)) NABLOO.whenMod(&quot;some-mod&quot;, (lib) =&gt; lib.doThing());
+<pre><code class="hl"><span class="t-k">if</span> (NABLOO.<span class="t-f">has</span>(<span class="t-s">&quot;some-mod&quot;</span>)) NABLOO.<span class="t-f">whenMod</span>(<span class="t-s">&quot;some-mod&quot;</span>, (lib) <span class="t-o">=&gt;</span> lib.<span class="t-f">doThing</span>());
 </code></pre>
 <hr>
 <h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
