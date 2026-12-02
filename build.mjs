@@ -1,4 +1,4 @@
-// Builds the LDS site into ./site  (node build.mjs).  Docs pages come from src/*.md; checksums from site/downloads.
+// Builds the LDS site into the repo root (node build.mjs).  Docs pages come from src/*.md; checksums from downloads/.
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { marked } from "marked";
@@ -71,13 +71,13 @@ const home = `
 
 // ---------------------------------------------------------------- downloads
 const rows = DOWNLOADS.map((d) => {
-  const f = `site/downloads/${d.file}`;
+  const f = `downloads/${d.file}`;
   const h = sha(f);
   return `<article class="dl"><div><h3>${esc(d.name)}${d.tag ? ` <span class="tag">${esc(d.tag)}</span>` : ""}</h3><p>${esc(d.text)}</p>
 <p class="meta"><code>${esc(d.file)}</code> · ${kb(statSync(f).size)} · sha256 <code class="hash" title="${h}">${h.slice(0, 12)}…</code> <button class="copy" data-copy="${h}">copy</button></p></div>
 <a class="btn" href="/downloads/${d.file}" download>Download</a></article>`;
 }).join("");
-const exs = readdirSync("site/downloads/examples").sort().map((f) => `<li><a href="/downloads/examples/${f}" download>${f}</a></li>`).join("");
+const exs = readdirSync("downloads/examples").sort().map((f) => `<li><a href="/downloads/examples/${f}" download>${f}</a></li>`).join("");
 const downloads = `<h1>Downloads</h1><p class="lead">Dev tools and mods. Install a <code>.js</code> through <b>Main Menu → Mods → Custom Mod Sources</b>. After editing a mod, remove and re-add it: the game keeps a snapshot of each file.</p>
 <h2>Tools</h2>${rows}
 <h2>Individual examples</h2><ul class="files">${exs}</ul>
@@ -104,17 +104,17 @@ function docPage(src, title, key) {
   return page({ title, key, wide: true, body: `<div class="doc">${side}<article class="md">${html}</article></div>` });
 }
 
-mkdirSync("site/docs", { recursive: true });
+mkdirSync("docs", { recursive: true });
 const out = {
-  "site/index.html": page({ title: "Home", key: "home", body: home }),
-  "site/downloads.html": page({ title: "Downloads", key: "dl", body: downloads }),
-  "site/docs/index.html": docPage("src/api.md", "API docs", "docs"),
-  "site/docs/compiler.html": docPage("src/compiler.md", "Mod compiler", "comp"),
-  "site/404.html": page({ title: "Not found", key: "", body: `<h1>Page not found</h1><p><a href="/">Back to the hub</a></p>` }),
+  "index.html": page({ title: "Home", key: "home", body: home }),
+  "downloads.html": page({ title: "Downloads", key: "dl", body: downloads }),
+  "docs/index.html": docPage("src/api.md", "API docs", "docs"),
+  "docs/compiler.html": docPage("src/compiler.md", "Mod compiler", "comp"),
+  "404.html": page({ title: "Not found", key: "", body: `<h1>Page not found</h1><p><a href="/">Back to the hub</a></p>` }),
 };
 // links are made relative so the site works at a domain root or under /repo-name/ (GitHub Pages)
 const relink = (file, html) => {
-  const up = "../".repeat(file.replace("site/", "").split("/").length - 1);
+  const up = "../".repeat(file.replace("", "").split("/").length - 1);
   return html.replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, a, path) => `${a}="${up}${path || (up ? "" : "./")}${path === "" && up ? "" : ""}"`);
 };
 for (const [f, c] of Object.entries(out)) writeFileSync(f, relink(f, c));
