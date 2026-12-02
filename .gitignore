@@ -1,1 +1,6 @@
+# build tooling stays on the device; GitHub only holds the website
 node_modules
+build.mjs
+src/
+package.json
+package-lock.json
