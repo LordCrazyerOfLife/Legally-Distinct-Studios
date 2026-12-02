@@ -96,7 +96,7 @@ function render(md) {
     return `<h${depth} id="${id}">${html}</h${depth}>\n`;
   };
   marked.use({ renderer: r, gfm: true });
-  return { html: marked.parse(md), toc };
+  return { html: marked.parse(md).replace(/href="examples\/"/g, 'href="/downloads.html"'), toc };
 }
 function docPage(src, title, key) {
   const { html, toc } = render(readFileSync(src, "utf8"));
