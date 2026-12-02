@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NaBlooLife API docs · LDS</title><meta name="theme-color" content="#000000"><link rel="icon" href="../../assets/lds-mark.png"><link rel="apple-touch-icon" href="../../assets/lds-mark.png"><link rel="stylesheet" href="../../assets/site.css"></head>
-<body><header class="top"><a class="brand" href="../../"><img src="../../assets/lds-mark.png" alt="">LDS <small>Legally Distinct Studios</small></a>
-<nav><a href="../../">Home</a><a href="../../nabloolife/">NaBlooLife</a></nav></header><div class="sub"><span>NaBlooLife</span><nav><a href="../../nabloolife/">Overview</a><a href="../../nabloolife/downloads.html">Downloads</a><a href="../../nabloolife/docs/" aria-current="page">API docs</a><a href="../../nabloolife/docs/compiler.html">Compiler</a></nav></div><main class="wide"><div class="doc"><aside class="toc"><b>On this page</b><a class="d2" href="#getting-started">Getting started</a><a class="d3" href="#1-install-the-api">1. Install the API</a><a class="d3" href="#2-add-a-mod">2. Add a mod</a><a class="d3" href="#3-write-your-first-mod">3. Write your first mod</a><a class="d3" href="#testing-without-a-computer">Testing without a computer</a><a class="d2" href="#how-it-works">How it works</a><a class="d3" href="#the-three-parts-of-a-mod">The three parts of a mod</a><a class="d3" href="#the-lifecycle">The lifecycle</a><a class="d3" href="#where-to-keep-data">Where to keep data</a><a class="d3" href="#safety-nets">Safety nets</a><a class="d2" href="#tutorials">Tutorials</a><a class="d3" href="#tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup</a><a class="d3" href="#tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings</a><a class="d3" href="#tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices</a><a class="d3" href="#tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state</a><a class="d3" href="#tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects</a><a class="d3" href="#tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code</a><a class="d3" href="#tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function</a><a class="d2" href="#reference">Reference</a><a class="d3" href="#nabloo-top-level">NABLOO (top level)</a><a class="d3" href="#the-handle-m">The handle m</a><a class="d3" href="#events">Events</a><a class="d3" href="#life-event-definition">Life event definition</a><a class="d3" href="#settings-definition">Settings definition</a><a class="d3" href="#custom-stat-and-achievement-definitions">Custom stat and achievement definitions</a><a class="d3" href="#game">game</a><a class="d3" href="#boolean-states">Boolean states</a><a class="d3" href="#ui">ui</a><a class="d3" href="#lib">lib</a><a class="d3" href="#console-commands">Console commands</a><a class="d2" href="#recipes">Recipes</a><a class="d2" href="#troubleshooting">Troubleshooting</a><a class="d2" href="#good-practice">Good practice</a><a class="d2" href="#compatibility-and-versioning">Compatibility and versioning</a><a class="d2" href="#files">Files</a></aside><article class="md"><h1 id="nabloolife-modding-api">NaBlooLife Modding API</h1>
+<title>NaBlooLife API docs · Legally Distinct Studios</title><meta name="description" content="Tutorials and full reference for the NaBlooLife modding API.">
+<meta name="theme-color" content="#07060c"><link rel="icon" href="../../assets/lds-mark.png"><link rel="apple-touch-icon" href="../../assets/lds-mark.png"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="nb-docs"><header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/lds-mark.png" alt=""><span>Legally Distinct <b>Studios</b></span></a>
+<nav><a href="../../">Studio</a><a href="../../nabloolife/" aria-current="page">NaBlooLife</a><a class="pill" href="https://nabloolife.com">Play <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></div><div class="subbar"><div class="wrap"><a class="proj" href="../../nabloolife/">NaBlooLife</a><nav><a href="../../nabloolife/">Overview</a><a href="../../nabloolife/downloads.html">Downloads</a><a href="../../nabloolife/docs/" aria-current="page">API docs</a><a href="../../nabloolife/docs/compiler.html">Compiler</a></nav></div></div></header><main><div class="wrap doc"><aside class="toc"><input type="search" placeholder="Filter sections" aria-label="Filter sections"><div class="links"><a class="d2" href="#getting-started">Getting started</a><a class="d3" href="#1-install-the-api">1. Install the API</a><a class="d3" href="#2-add-a-mod">2. Add a mod</a><a class="d3" href="#3-write-your-first-mod">3. Write your first mod</a><a class="d3" href="#testing-without-a-computer">Testing without a computer</a><a class="d2" href="#how-it-works">How it works</a><a class="d3" href="#the-three-parts-of-a-mod">The three parts of a mod</a><a class="d3" href="#the-lifecycle">The lifecycle</a><a class="d3" href="#where-to-keep-data">Where to keep data</a><a class="d3" href="#safety-nets">Safety nets</a><a class="d2" href="#tutorials">Tutorials</a><a class="d3" href="#tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup</a><a class="d3" href="#tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings</a><a class="d3" href="#tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices</a><a class="d3" href="#tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state</a><a class="d3" href="#tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects</a><a class="d3" href="#tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code</a><a class="d3" href="#tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function</a><a class="d2" href="#reference">Reference</a><a class="d3" href="#nabloo-top-level">NABLOO (top level)</a><a class="d3" href="#the-handle-m">The handle m</a><a class="d3" href="#events">Events</a><a class="d3" href="#life-event-definition">Life event definition</a><a class="d3" href="#settings-definition">Settings definition</a><a class="d3" href="#custom-stat-and-achievement-definitions">Custom stat and achievement definitions</a><a class="d3" href="#game">game</a><a class="d3" href="#boolean-states">Boolean states</a><a class="d3" href="#ui">ui</a><a class="d3" href="#lib">lib</a><a class="d3" href="#console-commands">Console commands</a><a class="d2" href="#recipes">Recipes</a><a class="d2" href="#troubleshooting">Troubleshooting</a><a class="d2" href="#good-practice">Good practice</a><a class="d2" href="#compatibility-and-versioning">Compatibility and versioning</a><a class="d2" href="#files">Files</a></div></aside><article class="md"><h1 id="nabloolife-modding-api">NaBlooLife Modding API<a class="anchor" href="#nabloolife-modding-api" aria-label="Link to this section">#</a></h1>
 <p><code>window.NABLOO</code> (alias <code>MOD_API</code>) · API level <strong>1</strong> · version 1.0.0</p>
 <p>A small, documented, safe way to make NaBlooLife mods. Instead of poking at the game&#39;s internals, you ask the API for
 what you need: <em>add a menu row</em>, <em>react when the player ages</em>, <em>change money</em>, <em>show a dialog</em>, <em>save some data</em>.
@@ -10,8 +11,8 @@ Everything a mod adds is tracked, so switching the mod off removes it all again.
 <a href="#getting-started">Getting started</a> · <a href="#how-it-works">How it works</a> · <a href="#tutorials">Tutorials</a> · <a href="#reference">Reference</a> ·
 <a href="#recipes">Recipes</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#good-practice">Good practice</a> · <a href="#files">Files</a></p>
 <hr>
-<h2 id="getting-started">Getting started</h2>
-<h3 id="1-install-the-api">1. Install the API</h3>
+<h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
+<h3 id="1-install-the-api">1. Install the API<a class="anchor" href="#1-install-the-api" aria-label="Link to this section">#</a></h3>
 <p>The API is a normal JavaScript file. Add <strong><code>nabloo-mod-api.standalone.js</code></strong> in the game:</p>
 <ol>
 <li>Main Menu → <strong>Mods</strong> → <strong>Custom Mod Sources</strong>.</li>
@@ -19,10 +20,10 @@ Everything a mod adds is tracked, so switching the mod off removes it all again.
 <li>Leave it on. Its switch does nothing on purpose, because mods that use the API need it running.</li>
 </ol>
 <p>If the game you play already includes the API, skip this: the file notices and does nothing.</p>
-<h3 id="2-add-a-mod">2. Add a mod</h3>
+<h3 id="2-add-a-mod">2. Add a mod<a class="anchor" href="#2-add-a-mod" aria-label="Link to this section">#</a></h3>
 <p>Add your own mod file the same way, <strong>after</strong> the API. Load order matters: the API first, your mods second.
 Custom Mod Sources keeps a snapshot of each file, so after you edit a mod, <strong>remove it and add it again</strong>.</p>
-<h3 id="3-write-your-first-mod">3. Write your first mod</h3>
+<h3 id="3-write-your-first-mod">3. Write your first mod<a class="anchor" href="#3-write-your-first-mod" aria-label="Link to this section">#</a></h3>
 <p>Make a text file called <code>hello.js</code>:</p>
 <pre><code class="language-js">NABLOO.mod({ id: &quot;hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
   m.menu.add({
@@ -37,13 +38,13 @@ Custom Mod Sources keeps a snapshot of each file, so after you edit a mod, <stro
 <blockquote>
 <p>Mods run with full access to the page. Only load code you trust.</p>
 </blockquote>
-<h3 id="testing-without-a-computer">Testing without a computer</h3>
+<h3 id="testing-without-a-computer">Testing without a computer<a class="anchor" href="#testing-without-a-computer" aria-label="Link to this section">#</a></h3>
 <p>On a phone you can edit mods in any text editor and use the in-game screens to test. For quick experiments, the
 console command layer (<code>NABLOO.exec(&quot;money 5000&quot;)</code>) works in any browser dev console, and the <strong>Mod API</strong> row in
 Main Menu → Mods shows loaded mods and which game states are true right now.</p>
 <hr>
-<h2 id="how-it-works">How it works</h2>
-<h3 id="the-three-parts-of-a-mod">The three parts of a mod</h3>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
+<h3 id="the-three-parts-of-a-mod">The three parts of a mod<a class="anchor" href="#the-three-parts-of-a-mod" aria-label="Link to this section">#</a></h3>
 <pre><code class="language-js">NABLOO.mod(meta, setup);
 //         │     └─ function(m) that runs when the game is ready and each time the mod is switched on
 //         └─ { id, name, version, requires?, migrate?, switchable? }
@@ -56,7 +57,7 @@ Main Menu → Mods shows loaded mods and which game states are true right now.</
 <li><strong><code>meta.switchable</code></strong> — set <code>false</code> to skip the Custom Mod Sources on/off switch.</li>
 <li><strong><code>setup(m)</code></strong> — your code. <code>m</code> is your <strong>handle</strong> to everything.</li>
 </ul>
-<h3 id="the-lifecycle">The lifecycle</h3>
+<h3 id="the-lifecycle">The lifecycle<a class="anchor" href="#the-lifecycle" aria-label="Link to this section">#</a></h3>
 <ol>
 <li>Your file loads and calls <code>NABLOO.mod(...)</code>.</li>
 <li>The API waits until the game is fully up, then runs <code>setup(m)</code>. (You never need your own &quot;wait for the game&quot; loop.)</li>
@@ -66,7 +67,7 @@ Main Menu → Mods shows loaded mods and which game states are true right now.</
 </ol>
 <p>Because <code>setup</code> can run more than once, <strong>put all your registrations inside <code>setup</code></strong>, and anything created outside
 it (your own DOM nodes, intervals) should be registered with <code>m.cleanup(fn)</code> or <code>m.timer()</code>.</p>
-<h3 id="where-to-keep-data">Where to keep data</h3>
+<h3 id="where-to-keep-data">Where to keep data<a class="anchor" href="#where-to-keep-data" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -103,16 +104,16 @@ it (your own DOM nodes, intervals) should be registered with <code>m.cleanup(fn)
 </tbody></table>
 <p><code>m.store</code> is JSON in localStorage (keys are namespaced by your mod id). <code>m.life</code> lives inside the life&#39;s save as
 <code>state.modData[yourId]</code>, so loading an old life brings its data back and a new life starts clean. Keep both small and JSON-safe.</p>
-<h3 id="safety-nets">Safety nets</h3>
+<h3 id="safety-nets">Safety nets<a class="anchor" href="#safety-nets" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>A listener, event or callback that throws is caught and logged. It never breaks the game or other mods.</li>
 <li><code>game.is.*</code> states never throw: they return <code>false</code> if there is no life.</li>
 <li><code>game.addStat</code> clamps to 0–100. Unknown stat names are ignored.</li>
 </ul>
 <hr>
-<h2 id="tutorials">Tutorials</h2>
+<h2 id="tutorials">Tutorials<a class="anchor" href="#tutorials" aria-label="Link to this section">#</a></h2>
 <p>Each tutorial is a complete mod, saved in <a href="../../nabloolife/downloads.html"><code>examples/</code></a>. Load them one at a time (or all together).</p>
-<h3 id="tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup</h3>
+<h3 id="tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup<a class="anchor" href="#tutorial-1-a-menu-row-that-opens-a-popup" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>NABLOO.mod</code>, <code>m.menu.add</code>, <code>m.notice</code>, <code>m.game.player</code>.</p>
 <pre><code class="language-js">// Tutorial 1 — a menu row that opens a popup.
 NABLOO.mod({ id: &quot;tut-hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -129,7 +130,7 @@ NABLOO.mod({ id: &quot;tut-hello&quot;, name: &quot;Hello Mod&quot;, version: &q
 <li><code>m.notice(title, text, onOk, force)</code> is the game&#39;s own popup. Pass <code>force = true</code> so it shows even when another popup is open.</li>
 <li><code>m.game.player</code> gives <code>{ first, last, age, gender, country, city, money, era }</code>.</li>
 </ul>
-<h3 id="tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings</h3>
+<h3 id="tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings<a class="anchor" href="#tutorial-2-reacting-to-birthdays-with-settings" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.on(&quot;age&quot;)</code>, <code>m.settings</code>, <code>m.is</code>, <code>m.game.addMoney</code>, <code>m.say</code>, <code>m.lib</code>.</p>
 <pre><code class="language-js">// Tutorial 2 — react to birthdays, with a setting the player can change.
 NABLOO.mod({ id: &quot;tut-allowance&quot;, name: &quot;Allowance&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -152,7 +153,7 @@ a screen where the player edits the values. Types: <code>toggle</code>, <code>nu
 <li><code>m.say(html)</code> writes a line to the life log, so HTML works (<code>&lt;i&gt;…&lt;/i&gt;</code>). <strong>Escape any text you didn&#39;t write yourself</strong> with <code>m.lib.esc()</code>.</li>
 <li><code>addMoney(n)</code> accepts negative numbers. Give a second argument to also log a line: <code>addMoney(-50, &quot;Parking ticket&quot;)</code>.</li>
 </ul>
-<h3 id="tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices</h3>
+<h3 id="tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices<a class="anchor" href="#tutorial-3-a-random-life-event-with-choices" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.events.add</code>, <code>chance</code>, <code>when</code>, choice <code>effect</code>/<code>run</code>/<code>result</code>.</p>
 <pre><code class="language-js">// Tutorial 3 — a random life event with choices, plus a state gate.
 NABLOO.mod({ id: &quot;tut-event&quot;, name: &quot;Street Events&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -184,7 +185,7 @@ random roll beats <code>chance</code> (0–1; or a function <code>({state, age})
 </ul>
 </li>
 </ul>
-<h3 id="tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state</h3>
+<h3 id="tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state<a class="anchor" href="#tutorial-4-a-custom-stat-an-achievement-and-your-own-state" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.stats</code>, <code>m.defineState</code>, <code>m.achievements</code>, <code>m.has</code>, the <code>state:&lt;name&gt;</code> event.</p>
 <pre><code class="language-js">// Tutorial 4 — a custom stat, an achievement and your own boolean state.
 NABLOO.mod({ id: &quot;tut-karma&quot;, name: &quot;Karma&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -212,7 +213,7 @@ NABLOO.mod({ id: &quot;tut-karma&quot;, name: &quot;Karma&quot;, version: &quot;
 <li><code>m.achievements.add({ when })</code> checks every birthday and whenever money or a state changes, then shows the game&#39;s own
 achievement banner once. Achievements persist across lives.</li>
 </ul>
-<h3 id="tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects</h3>
+<h3 id="tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects<a class="anchor" href="#tutorial-5-a-shop-screen-with-inventory-and-delayed-effects" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>ui.screen</code>, <code>m.inventory</code>, <code>m.life</code>, <code>m.later</code> / <code>m.onLater</code>, <code>m.command</code>.</p>
 <pre><code class="language-js">// Tutorial 5 — a screen with a shop, an inventory and a delayed effect.
 NABLOO.mod({ id: &quot;tut-shop&quot;, name: &quot;Lucky Shop&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -272,7 +273,7 @@ NABLOO.mod({ id: &quot;tut-shop&quot;, name: &quot;Lucky Shop&quot;, version: &q
 Register the handler (<code>onLater</code>) in <code>setup</code> so it exists after a reload.</li>
 <li><code>m.command(&quot;shop&quot;, fn)</code> makes <code>NABLOO.exec(&quot;shop&quot;)</code> work from the browser console, handy for testing.</li>
 </ul>
-<h3 id="tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code</h3>
+<h3 id="tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code<a class="anchor" href="#tutorial-6-two-mods-sharing-code" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.share</code>, <code>NABLOO.whenMod</code>, <code>meta.requires</code>.</p>
 <pre><code class="language-js">// Tutorial 6 — two mods working together. Load this file once; it defines both.
 NABLOO.mod({ id: &quot;tut-lib&quot;, name: &quot;Bonus Library&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -293,7 +294,7 @@ NABLOO.mod({ id: &quot;tut-user&quot;, name: &quot;Bonus User&quot;, version: &q
 <p><code>m.share(obj)</code> publishes an object under your mod id. <code>m.api.whenMod(id, fn)</code> calls you as soon as it is available,
 whichever mod loaded first. <code>NABLOO.use(id)</code> returns it directly (or <code>null</code>). Use this to build a library other
 people&#39;s mods depend on, and bump <code>meta.version</code> when you change it.</p>
-<h3 id="tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function</h3>
+<h3 id="tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function<a class="anchor" href="#tutorial-7-an-activities-entry-and-wrapping-a-game-function" aria-label="Link to this section">#</a></h3>
 <p>You learn: <code>m.activities.add</code>, <code>m.wrap</code>.</p>
 <pre><code class="language-js">// Tutorial 7 — an Activities entry, and changing how the game behaves with wrap().
 NABLOO.mod({ id: &quot;tut-wrap&quot;, name: &quot;Popup Logger&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
@@ -321,8 +322,8 @@ NABLOO.mod({ id: &quot;tut-wrap&quot;, name: &quot;Popup Logger&quot;, version: 
 Wrap with care: always pass the arguments on and return the original&#39;s result unless you mean to change it.</li>
 </ul>
 <hr>
-<h2 id="reference">Reference</h2>
-<h3 id="nabloo-top-level"><code>NABLOO</code> (top level)</h3>
+<h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section">#</a></h2>
+<h3 id="nabloo-top-level"><code>NABLOO</code> (top level)<a class="anchor" href="#nabloo-top-level" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -383,7 +384,7 @@ Wrap with care: always pass the arguments on and return the original&#39;s resul
 <td>Same helpers as on the handle</td>
 </tr>
 </tbody></table>
-<h3 id="the-handle-m">The handle <code>m</code></h3>
+<h3 id="the-handle-m">The handle <code>m</code><a class="anchor" href="#the-handle-m" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -480,7 +481,7 @@ Wrap with care: always pass the arguments on and return the original&#39;s resul
 <td>Manual control</td>
 </tr>
 </tbody></table>
-<h3 id="events">Events</h3>
+<h3 id="events">Events<a class="anchor" href="#events" aria-label="Link to this section">#</a></h3>
 <p>Listen with <code>m.on(name, fn)</code>. <code>fn(data, name)</code>.</p>
 <table>
 <thead>
@@ -577,7 +578,7 @@ Wrap with care: always pass the arguments on and return the original&#39;s resul
 </tr>
 </tbody></table>
 <p><code>money</code> / <code>stat</code> / <code>state</code> events are checked whenever the game redraws its stats, so several quick changes may arrive as one.</p>
-<h3 id="life-event-definition">Life event definition</h3>
+<h3 id="life-event-definition">Life event definition<a class="anchor" href="#life-event-definition" aria-label="Link to this section">#</a></h3>
 <pre><code class="language-js">m.events.add({
   id: &quot;…&quot;,                // unique in your mod
   title: &quot;…&quot;,
@@ -591,18 +592,18 @@ Wrap with care: always pass the arguments on and return the original&#39;s resul
 });
 </code></pre>
 <p>Without <code>choices</code> the event shows a single OK button.</p>
-<h3 id="settings-definition">Settings definition</h3>
+<h3 id="settings-definition">Settings definition<a class="anchor" href="#settings-definition" aria-label="Link to this section">#</a></h3>
 <pre><code class="language-js">m.settings.add({ id, type: &quot;toggle&quot; | &quot;number&quot; | &quot;choice&quot; | &quot;text&quot;, title, text, default,
                  min, max,                        // number
                  options: [&quot;a&quot;, &quot;b&quot;] /* or [{ value, label }] */,   // choice
                  onChange: (value, old) =&gt; {} });
 </code></pre>
 <p>Tapping a toggle flips it, a choice cycles to the next option, number/text open an input dialog.</p>
-<h3 id="custom-stat-and-achievement-definitions">Custom stat and achievement definitions</h3>
+<h3 id="custom-stat-and-achievement-definitions">Custom stat and achievement definitions<a class="anchor" href="#custom-stat-and-achievement-definitions" aria-label="Link to this section">#</a></h3>
 <pre><code class="language-js">m.stats.define({ id, name, start: 50, min: 0, max: 100, color: &quot;#a855f7&quot; });
 m.achievements.add({ id, title, text, when: ({ state, age, is }) =&gt; bool });   // omit `when` to unlock by hand
 </code></pre>
-<h3 id="game"><code>game</code></h3>
+<h3 id="game"><code>game</code><a class="anchor" href="#game" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -679,7 +680,7 @@ m.achievements.add({ id, title, text, when: ({ state, age, is }) =&gt; bool }); 
 <td>States</td>
 </tr>
 </tbody></table>
-<h3 id="boolean-states">Boolean states</h3>
+<h3 id="boolean-states">Boolean states<a class="anchor" href="#boolean-states" aria-label="Link to this section">#</a></h3>
 <p><code>game.is.&lt;name&gt;</code> (also <code>m.is.&lt;name&gt;</code>) are read-only getters that always give <code>true</code> or <code>false</code>. <code>m.has(&quot;rich&quot;, &quot;married&quot;)</code> is
 true only if <strong>all</strong> listed states are true. <code>game.flags()</code> returns every state as one object.</p>
 <table>
@@ -717,7 +718,7 @@ true only if <strong>all</strong> listed states are true. <code>game.flags()</co
 <p>A few states read game data whose exact shape can vary (<code>student</code>, <code>inMilitary</code>, <code>inPolitics</code>). Treat them as good hints,
 and test them in your game version before depending on them for something important.</p>
 <p>Your own state: <code>m.defineState(&quot;cursed&quot;, (s) =&gt; !!s.modData?.[&quot;my-mod&quot;]?.cursed)</code>.</p>
-<h3 id="ui"><code>ui</code></h3>
+<h3 id="ui"><code>ui</code><a class="anchor" href="#ui" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -763,15 +764,15 @@ and test them in your game version before depending on them for something import
 </tr>
 </tbody></table>
 <p>All text passed to <code>screen</code> rows is HTML-escaped for you. <code>sections[].html</code> is <strong>not</strong>: escape it yourself.</p>
-<h3 id="lib"><code>lib</code></h3>
+<h3 id="lib"><code>lib</code><a class="anchor" href="#lib" aria-label="Link to this section">#</a></h3>
 <p><code>rint(a, b)</code> · <code>chance(p)</code> · <code>pick(array)</code> · <code>weighted(items, weightFnOrKey)</code> · <code>shuffle(array)</code> · <code>seed(str)</code> (a repeatable random
 function) · <code>clamp(v, lo, hi)</code> · <code>usd(n)</code> (&quot;$1,234&quot;) · <code>compact(n)</code> (&quot;$2.5M&quot;) · <code>ordinal(n)</code> (&quot;22nd&quot;) · <code>plural(n, &quot;item&quot;, &quot;items&quot;?)</code> ·
 <code>tpl(&quot;Hi {first}, {a.b}&quot;, vars)</code> · <code>uid()</code> · <code>esc(text)</code>.</p>
-<h3 id="console-commands">Console commands</h3>
+<h3 id="console-commands">Console commands<a class="anchor" href="#console-commands" aria-label="Link to this section">#</a></h3>
 <p>From the browser console: <code>NABLOO.exec(&quot;help&quot;)</code>.
 Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt; [v]</code> · <code>age [n]</code> · <code>flags</code> · <code>mods</code>. Add your own with <code>m.command</code>.</p>
 <hr>
-<h2 id="recipes">Recipes</h2>
+<h2 id="recipes">Recipes<a class="anchor" href="#recipes" aria-label="Link to this section">#</a></h2>
 <p><strong>Do something only once per life</strong></p>
 <pre><code class="language-js">if (!m.life.get(&quot;done&quot;)) { m.life.set(&quot;done&quot;, true); /* … */ }
 </code></pre>
@@ -802,7 +803,7 @@ Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt;
 <pre><code class="language-js">if (NABLOO.has(&quot;some-mod&quot;)) NABLOO.whenMod(&quot;some-mod&quot;, (lib) =&gt; lib.doThing());
 </code></pre>
 <hr>
-<h2 id="troubleshooting">Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -848,7 +849,7 @@ Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt;
 </tr>
 </tbody></table>
 <hr>
-<h2 id="good-practice">Good practice</h2>
+<h2 id="good-practice">Good practice<a class="anchor" href="#good-practice" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Everything inside <code>setup</code>.</strong> That&#39;s what lets the player switch your mod off and on.</li>
 <li><strong>Use <code>m.*</code> helpers</strong> rather than raw <code>addEventListener</code>, <code>setTimeout</code>, <code>document.head.append</code>: they&#39;re cleaned up for you.</li>
@@ -859,10 +860,10 @@ Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt;
 <li><strong>Version your mod</strong> and use <code>meta.migrate</code> to upgrade saved data.</li>
 <li><strong>Call <code>NABLOO.require({ api: 1 })</code></strong> at the top of mods that need a given API level.</li>
 </ul>
-<h2 id="compatibility-and-versioning">Compatibility and versioning</h2>
+<h2 id="compatibility-and-versioning">Compatibility and versioning<a class="anchor" href="#compatibility-and-versioning" aria-label="Link to this section">#</a></h2>
 <p><code>NABLOO.api</code> is the API level. It only goes up, and existing features aren&#39;t removed within a level. <code>NABLOO.version</code> is the
 library version (semver). Mods written for level 1 will keep working on higher levels.</p>
-<h2 id="files">Files</h2>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -888,4 +889,6 @@ library version (semver). Mods written for level 1 will keep working on higher l
 </tr>
 </tbody></table>
 <p>Mods are run with full access to the page. Only load code you trust.</p>
-</article></div></main><footer>Legally Distinct Studios · <a href="../../nabloolife/">NaBlooLife</a> · <a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Overhaul">Game repo</a> · <a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Modding-API">API repo</a> · Mods run with full access to the page: only load code you trust.</footer><script src="../../assets/site.js"></script></body></html>
+</article></div></main><footer><div class="wrap"><div><img src="../../assets/lds-mark.png" alt=""><b>Legally Distinct Studios</b><p>Mods run with full access to the page. Only load code you trust.</p></div>
+<div><b>Projects</b><a href="../../nabloolife/">NaBlooLife</a><a href="../../nabloolife/docs/">Modding API</a><a href="../../nabloolife/downloads.html">Downloads</a></div>
+<div><b>Code</b><a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Overhaul">Game</a><a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Modding-API">Modding API</a><a href="https://github.com/LordCrazyerOfLife/Legally-Distinct-Studios">This site</a></div></div></footer><script src="../../assets/site.js"></script></body></html>
