@@ -1,0 +1,891 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API docs · LDS</title><meta name="theme-color" content="#1d3a6b"><link rel="icon" href="../assets/logo.png"><link rel="stylesheet" href="../assets/site.css"></head>
+<body><header class="top"><a class="brand" href="../"><img src="../assets/logo.png" alt="">LDS <small>NaBlooLife dev hub</small></a>
+<nav><a href="../">Home</a><a href="../downloads.html">Downloads</a><a href="../docs/" aria-current="page">API docs</a><a href="../docs/compiler.html">Compiler</a></nav></header><main class="wide"><div class="doc"><aside class="toc"><b>On this page</b><a class="d2" href="#getting-started">Getting started</a><a class="d3" href="#1-install-the-api">1. Install the API</a><a class="d3" href="#2-add-a-mod">2. Add a mod</a><a class="d3" href="#3-write-your-first-mod">3. Write your first mod</a><a class="d3" href="#testing-without-a-computer">Testing without a computer</a><a class="d2" href="#how-it-works">How it works</a><a class="d3" href="#the-three-parts-of-a-mod">The three parts of a mod</a><a class="d3" href="#the-lifecycle">The lifecycle</a><a class="d3" href="#where-to-keep-data">Where to keep data</a><a class="d3" href="#safety-nets">Safety nets</a><a class="d2" href="#tutorials">Tutorials</a><a class="d3" href="#tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup</a><a class="d3" href="#tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings</a><a class="d3" href="#tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices</a><a class="d3" href="#tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state</a><a class="d3" href="#tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects</a><a class="d3" href="#tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code</a><a class="d3" href="#tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function</a><a class="d2" href="#reference">Reference</a><a class="d3" href="#nabloo-top-level">NABLOO (top level)</a><a class="d3" href="#the-handle-m">The handle m</a><a class="d3" href="#events">Events</a><a class="d3" href="#life-event-definition">Life event definition</a><a class="d3" href="#settings-definition">Settings definition</a><a class="d3" href="#custom-stat-and-achievement-definitions">Custom stat and achievement definitions</a><a class="d3" href="#game">game</a><a class="d3" href="#boolean-states">Boolean states</a><a class="d3" href="#ui">ui</a><a class="d3" href="#lib">lib</a><a class="d3" href="#console-commands">Console commands</a><a class="d2" href="#recipes">Recipes</a><a class="d2" href="#troubleshooting">Troubleshooting</a><a class="d2" href="#good-practice">Good practice</a><a class="d2" href="#compatibility-and-versioning">Compatibility and versioning</a><a class="d2" href="#files">Files</a></aside><article class="md"><h1 id="nabloolife-modding-api">NaBlooLife Modding API</h1>
+<p><code>window.NABLOO</code> (alias <code>MOD_API</code>) · API level <strong>1</strong> · version 1.0.0</p>
+<p>A small, documented, safe way to make NaBlooLife mods. Instead of poking at the game&#39;s internals, you ask the API for
+what you need: <em>add a menu row</em>, <em>react when the player ages</em>, <em>change money</em>, <em>show a dialog</em>, <em>save some data</em>.
+Everything a mod adds is tracked, so switching the mod off removes it all again.</p>
+<p><strong>Contents</strong>
+<a href="#getting-started">Getting started</a> · <a href="#how-it-works">How it works</a> · <a href="#tutorials">Tutorials</a> · <a href="#reference">Reference</a> ·
+<a href="#recipes">Recipes</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#good-practice">Good practice</a> · <a href="#files">Files</a></p>
+<hr>
+<h2 id="getting-started">Getting started</h2>
+<h3 id="1-install-the-api">1. Install the API</h3>
+<p>The API is a normal JavaScript file. Add <strong><code>nabloo-mod-api.standalone.js</code></strong> in the game:</p>
+<ol>
+<li>Main Menu → <strong>Mods</strong> → <strong>Custom Mod Sources</strong>.</li>
+<li>Pick <code>nabloo-mod-api.standalone.js</code> from your files.</li>
+<li>Leave it on. Its switch does nothing on purpose, because mods that use the API need it running.</li>
+</ol>
+<p>If the game you play already includes the API, skip this: the file notices and does nothing.</p>
+<h3 id="2-add-a-mod">2. Add a mod</h3>
+<p>Add your own mod file the same way, <strong>after</strong> the API. Load order matters: the API first, your mods second.
+Custom Mod Sources keeps a snapshot of each file, so after you edit a mod, <strong>remove it and add it again</strong>.</p>
+<h3 id="3-write-your-first-mod">3. Write your first mod</h3>
+<p>Make a text file called <code>hello.js</code>:</p>
+<pre><code class="language-js">NABLOO.mod({ id: &quot;hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.menu.add({
+    id: &quot;hi&quot;,
+    title: &quot;Hello Mod&quot;,
+    text: &quot;Say hello&quot;,
+    onClick: () =&gt; m.notice(&quot;Hello!&quot;, &quot;It works!&quot;, null, true),
+  });
+});
+</code></pre>
+<p>Add it in Custom Mod Sources. Open <strong>Main Menu → Mods</strong>: there is a &quot;Hello Mod&quot; row. That&#39;s the whole loop.</p>
+<blockquote>
+<p>Mods run with full access to the page. Only load code you trust.</p>
+</blockquote>
+<h3 id="testing-without-a-computer">Testing without a computer</h3>
+<p>On a phone you can edit mods in any text editor and use the in-game screens to test. For quick experiments, the
+console command layer (<code>NABLOO.exec(&quot;money 5000&quot;)</code>) works in any browser dev console, and the <strong>Mod API</strong> row in
+Main Menu → Mods shows loaded mods and which game states are true right now.</p>
+<hr>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-three-parts-of-a-mod">The three parts of a mod</h3>
+<pre><code class="language-js">NABLOO.mod(meta, setup);
+//         │     └─ function(m) that runs when the game is ready and each time the mod is switched on
+//         └─ { id, name, version, requires?, migrate?, switchable? }
+</code></pre>
+<ul>
+<li><strong><code>meta.id</code></strong> — required, unique, only <code>a-z 0-9 - _ .</code>. Loading the same id twice replaces the first copy.</li>
+<li><strong><code>meta.name</code></strong> — shown in screens (defaults to the id).</li>
+<li><strong><code>meta.version</code></strong> — optional. When it changes, <code>meta.migrate(oldVersion, newVersion, m)</code> runs once.</li>
+<li><strong><code>meta.requires</code></strong> — optional list of mod ids. A warning is logged if one isn&#39;t loaded.</li>
+<li><strong><code>meta.switchable</code></strong> — set <code>false</code> to skip the Custom Mod Sources on/off switch.</li>
+<li><strong><code>setup(m)</code></strong> — your code. <code>m</code> is your <strong>handle</strong> to everything.</li>
+</ul>
+<h3 id="the-lifecycle">The lifecycle</h3>
+<ol>
+<li>Your file loads and calls <code>NABLOO.mod(...)</code>.</li>
+<li>The API waits until the game is fully up, then runs <code>setup(m)</code>. (You never need your own &quot;wait for the game&quot; loop.)</li>
+<li>If the player switches the mod off in Custom Mod Sources, everything you added through <code>m</code> is undone
+(listeners, menu rows, events, timers, styles, wraps, commands…). Switching on runs <code>setup</code> again.</li>
+<li><code>m.dispose()</code> does the same and forgets the mod.</li>
+</ol>
+<p>Because <code>setup</code> can run more than once, <strong>put all your registrations inside <code>setup</code></strong>, and anything created outside
+it (your own DOM nodes, intervals) should be registered with <code>m.cleanup(fn)</code> or <code>m.timer()</code>.</p>
+<h3 id="where-to-keep-data">Where to keep data</h3>
+<table>
+<thead>
+<tr>
+<th>You want to remember…</th>
+<th>Use</th>
+<th>Lives…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a number while the mod runs</td>
+<td>a normal variable</td>
+<td>until reload</td>
+</tr>
+<tr>
+<td>an option the player picks</td>
+<td><code>m.settings</code></td>
+<td>across lives and reloads</td>
+</tr>
+<tr>
+<td>anything for the whole player (best score, unlocked cosmetics)</td>
+<td><code>m.store.get/set</code></td>
+<td>across lives and reloads</td>
+</tr>
+<tr>
+<td>anything about <strong>this life</strong> (how many times you did X)</td>
+<td><code>m.life.get/set</code>, <code>m.inventory</code>, <code>m.stats</code>, <code>m.later</code></td>
+<td>in this life&#39;s save</td>
+</tr>
+<tr>
+<td>achievements</td>
+<td><code>m.achievements</code></td>
+<td>across lives</td>
+</tr>
+</tbody></table>
+<p><code>m.store</code> is JSON in localStorage (keys are namespaced by your mod id). <code>m.life</code> lives inside the life&#39;s save as
+<code>state.modData[yourId]</code>, so loading an old life brings its data back and a new life starts clean. Keep both small and JSON-safe.</p>
+<h3 id="safety-nets">Safety nets</h3>
+<ul>
+<li>A listener, event or callback that throws is caught and logged. It never breaks the game or other mods.</li>
+<li><code>game.is.*</code> states never throw: they return <code>false</code> if there is no life.</li>
+<li><code>game.addStat</code> clamps to 0–100. Unknown stat names are ignored.</li>
+</ul>
+<hr>
+<h2 id="tutorials">Tutorials</h2>
+<p>Each tutorial is a complete mod, saved in <a href="examples/"><code>examples/</code></a>. Load them one at a time (or all together).</p>
+<h3 id="tutorial-1-a-menu-row-that-opens-a-popup">Tutorial 1 — A menu row that opens a popup</h3>
+<p>You learn: <code>NABLOO.mod</code>, <code>m.menu.add</code>, <code>m.notice</code>, <code>m.game.player</code>.</p>
+<pre><code class="language-js">// Tutorial 1 — a menu row that opens a popup.
+NABLOO.mod({ id: &quot;tut-hello&quot;, name: &quot;Hello Mod&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.menu.add({
+    id: &quot;hello&quot;,
+    title: &quot;Hello Mod&quot;,
+    text: &quot;Say hello&quot;,
+    onClick: () =&gt; m.notice(&quot;Hello!&quot;, `Hi ${m.game.player.first}, you are ${m.game.age} years old.`, null, true),
+  });
+});
+</code></pre>
+<ul>
+<li><code>m.menu.add</code> puts a row in <strong>Main Menu → Mods</strong>. <code>text</code> can also be a function: <code>text: () =&gt; </code>Score ${n}``.</li>
+<li><code>m.notice(title, text, onOk, force)</code> is the game&#39;s own popup. Pass <code>force = true</code> so it shows even when another popup is open.</li>
+<li><code>m.game.player</code> gives <code>{ first, last, age, gender, country, city, money, era }</code>.</li>
+</ul>
+<h3 id="tutorial-2-reacting-to-birthdays-with-settings">Tutorial 2 — Reacting to birthdays, with settings</h3>
+<p>You learn: <code>m.on(&quot;age&quot;)</code>, <code>m.settings</code>, <code>m.is</code>, <code>m.game.addMoney</code>, <code>m.say</code>, <code>m.lib</code>.</p>
+<pre><code class="language-js">// Tutorial 2 — react to birthdays, with a setting the player can change.
+NABLOO.mod({ id: &quot;tut-allowance&quot;, name: &quot;Allowance&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.settings.add({ id: &quot;amount&quot;, type: &quot;number&quot;, title: &quot;Allowance&quot;, text: &quot;Dollars per birthday&quot;, default: 100, min: 0, max: 10000 });
+  m.settings.add({ id: &quot;kidsOnly&quot;, type: &quot;toggle&quot;, title: &quot;Kids only&quot;, text: &quot;Stop at 18&quot;, default: true });
+
+  m.on(&quot;age&quot;, ({ age }) =&gt; {
+    if (m.settings.get(&quot;kidsOnly&quot;) &amp;&amp; m.is.adult) return;
+    const amount = m.settings.get(&quot;amount&quot;);
+    m.game.addMoney(amount);
+    m.say(`&lt;i&gt;My parents gave me ${m.lib.usd(amount)} for turning ${m.lib.ordinal(age)}.&lt;/i&gt;`);
+  });
+});
+</code></pre>
+<ul>
+<li><code>m.on(&quot;age&quot;, fn)</code> runs after the player ages one year. The data has <code>{ age }</code>.</li>
+<li><code>m.settings.add</code> creates an option. A <strong>&quot;Allowance Settings&quot;</strong> row appears automatically in Main Menu → Mods, with
+a screen where the player edits the values. Types: <code>toggle</code>, <code>number</code>, <code>choice</code>, <code>text</code>. Values are saved for you.</li>
+<li><code>m.is.adult</code> is a boolean state (<a href="#boolean-states">full list</a>).</li>
+<li><code>m.say(html)</code> writes a line to the life log, so HTML works (<code>&lt;i&gt;…&lt;/i&gt;</code>). <strong>Escape any text you didn&#39;t write yourself</strong> with <code>m.lib.esc()</code>.</li>
+<li><code>addMoney(n)</code> accepts negative numbers. Give a second argument to also log a line: <code>addMoney(-50, &quot;Parking ticket&quot;)</code>.</li>
+</ul>
+<h3 id="tutorial-3-a-random-life-event-with-choices">Tutorial 3 — A random life event with choices</h3>
+<p>You learn: <code>m.events.add</code>, <code>chance</code>, <code>when</code>, choice <code>effect</code>/<code>run</code>/<code>result</code>.</p>
+<pre><code class="language-js">// Tutorial 3 — a random life event with choices, plus a state gate.
+NABLOO.mod({ id: &quot;tut-event&quot;, name: &quot;Street Events&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.events.add({
+    id: &quot;stray-dog&quot;,
+    title: &quot;Stray Dog&quot;,
+    tag: &quot;Event&quot;,
+    text: &quot;A hungry stray dog follows you home.&quot;,
+    minAge: 8,
+    chance: 0.12,
+    when: ({ state }) =&gt; !m.is.inPrison &amp;&amp; state.money &gt; 50,
+    choices: [
+      { label: &quot;Feed it&quot;, effect: { money: -20, stats: { Happiness: 6 } }, log: &quot;I fed a stray dog.&quot; },
+      { label: &quot;Shoo it away&quot;, effect: { stats: { Happiness: -3 } }, result: &quot;The dog whimpers and runs off.&quot; },
+      { label: &quot;Adopt it&quot;, when: () =&gt; m.is.adult, run: () =&gt; m.game.addMoney(-200, &quot;Dog supplies&quot;), result: &quot;You have a new best friend.&quot; },
+    ],
+  });
+});
+</code></pre>
+<ul>
+<li>After each birthday the API rolls every registered event. An event is eligible when its age range matches, <code>when</code> is true and a
+random roll beats <code>chance</code> (0–1; or a function <code>({state, age}) =&gt; 0–1</code>).</li>
+<li><strong>At most one mod event appears per birthday</strong>, and each event happens once per life unless you set <code>once: false</code>.</li>
+<li>A choice can have:<ul>
+<li><code>effect: { money, stats: { Happiness: +5 } }</code> — applied automatically,</li>
+<li><code>log</code> — a line for the life log, <code>result</code> — a popup shown after choosing,</li>
+<li><code>run(ctx)</code> — any code, with <code>ctx = { state, age, event, api }</code>,</li>
+<li><code>when(ctx)</code> — hide the choice unless true (above, &quot;Adopt it&quot; only shows to adults).</li>
+</ul>
+</li>
+</ul>
+<h3 id="tutorial-4-a-custom-stat-an-achievement-and-your-own-state">Tutorial 4 — A custom stat, an achievement and your own state</h3>
+<p>You learn: <code>m.stats</code>, <code>m.defineState</code>, <code>m.achievements</code>, <code>m.has</code>, the <code>state:&lt;name&gt;</code> event.</p>
+<pre><code class="language-js">// Tutorial 4 — a custom stat, an achievement and your own boolean state.
+NABLOO.mod({ id: &quot;tut-karma&quot;, name: &quot;Karma&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.stats.define({ id: &quot;karma&quot;, name: &quot;Karma&quot;, start: 50, color: &quot;#a855f7&quot; });
+  m.defineState(&quot;saint&quot;, () =&gt; m.stats.get(&quot;karma&quot;) &gt;= 90);
+  m.defineState(&quot;sinner&quot;, () =&gt; m.stats.get(&quot;karma&quot;) &lt;= 10);
+
+  m.achievements.add({ id: &quot;saint&quot;, title: &quot;Saint&quot;, text: &quot;Reach 90 Karma&quot;, when: () =&gt; m.is.saint });
+
+  m.menu.add({ id: &quot;karma&quot;, title: &quot;Karma&quot;, text: () =&gt; `Right now: ${m.stats.get(&quot;karma&quot;)}`, onClick: m.stats.open });
+
+  // good deeds when you&#39;re happy and healthy, bad ones when you&#39;re in trouble
+  m.on(&quot;age&quot;, () =&gt; {
+    if (m.has(&quot;happy&quot;, &quot;healthy&quot;)) m.stats.add(&quot;karma&quot;, m.lib.rint(0, 4));
+    if (m.is.hasRecord) m.stats.add(&quot;karma&quot;, -m.lib.rint(1, 5));
+  });
+  m.on(&quot;state:saint&quot;, ({ value }) =&gt; value &amp;&amp; m.ui.toast(&quot;You feel at peace.&quot;));
+});
+</code></pre>
+<ul>
+<li><code>m.stats.define({ id, name, start, min, max, color })</code> makes a per-life stat. <code>get/set/add</code> clamp to your min/max.
+<code>m.stats.open()</code> shows it as a bar screen.</li>
+<li><code>m.defineState(&quot;saint&quot;, fn)</code> adds <code>m.is.saint</code>. It works in <code>m.has(...)</code>, in <code>when:</code> conditions and fires
+<code>state</code> / <code>state:saint</code> events when it flips.</li>
+<li><code>m.achievements.add({ when })</code> checks every birthday and whenever money or a state changes, then shows the game&#39;s own
+achievement banner once. Achievements persist across lives.</li>
+</ul>
+<h3 id="tutorial-5-a-shop-screen-with-inventory-and-delayed-effects">Tutorial 5 — A shop screen with inventory and delayed effects</h3>
+<p>You learn: <code>ui.screen</code>, <code>m.inventory</code>, <code>m.life</code>, <code>m.later</code> / <code>m.onLater</code>, <code>m.command</code>.</p>
+<pre><code class="language-js">// Tutorial 5 — a screen with a shop, an inventory and a delayed effect.
+NABLOO.mod({ id: &quot;tut-shop&quot;, name: &quot;Lucky Shop&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  const ITEMS = [
+    { id: &quot;charm&quot;, name: &quot;Lucky Charm&quot;, price: 250, text: &quot;Wear it to feel lucky for 3 years&quot; },
+    { id: &quot;tonic&quot;, name: &quot;Health Tonic&quot;, price: 80, text: &quot;Drink it: +10 Health&quot; },
+  ];
+
+  function open() {
+    m.api.ui.screen({
+      title: &quot;LUCKY SHOP&quot;,
+      sub: `Cash: ${m.lib.usd(m.game.money)}`,
+      sections: [
+        {
+          title: &quot;For sale&quot;,
+          rows: ITEMS.map((it) =&gt; ({
+            title: `${it.name} — ${m.lib.usd(it.price)}`,
+            text: `${it.text} (you own ${m.inventory.count(it.id)})`,
+            disabled: m.game.money &lt; it.price,
+            onClick: () =&gt; buy(it),
+          })),
+        },
+        { title: &quot;Your things&quot;, rows: [{ title: &quot;Use a Lucky Charm&quot;, text: `${m.inventory.count(&quot;charm&quot;)} owned`, onClick: useCharm }] },
+      ],
+    });
+  }
+
+  function buy(it) {
+    if (m.game.money &lt; it.price) return m.ui.toast(&quot;Not enough money&quot;);
+    m.game.addMoney(-it.price);
+    if (it.id === &quot;tonic&quot;) m.game.addStat(&quot;Health&quot;, 10); // used straight away
+    else m.inventory.add(it.id);
+    m.ui.toast(`Bought ${it.name}`);
+    open(); // redraw with new numbers
+  }
+
+  function useCharm() {
+    if (!m.inventory.remove(&quot;charm&quot;)) return m.ui.toast(&quot;You have no charm&quot;);
+    m.life.set(&quot;lucky&quot;, true);
+    m.later(3, &quot;charm-fades&quot;); // survives save/load
+    open();
+  }
+  m.onLater(&quot;charm-fades&quot;, () =&gt; (m.life.set(&quot;lucky&quot;, false), m.say(&quot;&lt;i&gt;My lucky charm stopped working.&lt;/i&gt;&quot;)));
+
+  // lucky people sometimes find money
+  m.on(&quot;age&quot;, () =&gt; m.life.get(&quot;lucky&quot;, false) &amp;&amp; m.lib.chance(0.5) &amp;&amp; m.game.addMoney(m.lib.rint(50, 400), &quot;Lucky find&quot;));
+
+  m.menu.add({ id: &quot;shop&quot;, title: &quot;Lucky Shop&quot;, text: &quot;Buy charms and tonics&quot;, onClick: open });
+  m.command(&quot;shop&quot;, () =&gt; open(), &quot;open the shop&quot;);
+});
+</code></pre>
+<ul>
+<li><code>ui.screen({ title, sub, sections })</code> opens a full themed game screen. Each row is <code>{ title, text, icon, onClick, disabled }</code>.
+<strong>To refresh a screen, call it again</strong> (see <code>open()</code> at the end of <code>buy</code>).</li>
+<li><code>m.inventory</code> counts items per life. <code>remove</code> returns <code>false</code> if you don&#39;t own enough.</li>
+<li><code>m.later(years, &quot;name&quot;, data)</code> runs <code>m.onLater(&quot;name&quot;, fn)</code> N birthdays from now and <strong>survives save and load</strong>.
+Register the handler (<code>onLater</code>) in <code>setup</code> so it exists after a reload.</li>
+<li><code>m.command(&quot;shop&quot;, fn)</code> makes <code>NABLOO.exec(&quot;shop&quot;)</code> work from the browser console, handy for testing.</li>
+</ul>
+<h3 id="tutorial-6-two-mods-sharing-code">Tutorial 6 — Two mods sharing code</h3>
+<p>You learn: <code>m.share</code>, <code>NABLOO.whenMod</code>, <code>meta.requires</code>.</p>
+<pre><code class="language-js">// Tutorial 6 — two mods working together. Load this file once; it defines both.
+NABLOO.mod({ id: &quot;tut-lib&quot;, name: &quot;Bonus Library&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  // share code other mods can call
+  m.share({
+    payBonus: (amount, why) =&gt; (m.game.addMoney(amount, why), m.ui.toast(`+${m.lib.usd(amount)}`)),
+    luckyYear: () =&gt; m.lib.chance(0.25),
+  });
+});
+
+NABLOO.mod({ id: &quot;tut-user&quot;, name: &quot;Bonus User&quot;, version: &quot;1.0.0&quot;, requires: [&quot;tut-lib&quot;] }, (m) =&gt; {
+  // wait until the other mod has shared its code, even if it loads later
+  m.api.whenMod(&quot;tut-lib&quot;, (lib) =&gt; {
+    m.on(&quot;age&quot;, () =&gt; lib.luckyYear() &amp;&amp; lib.payBonus(500, &quot;Lucky year&quot;));
+  });
+});
+</code></pre>
+<p><code>m.share(obj)</code> publishes an object under your mod id. <code>m.api.whenMod(id, fn)</code> calls you as soon as it is available,
+whichever mod loaded first. <code>NABLOO.use(id)</code> returns it directly (or <code>null</code>). Use this to build a library other
+people&#39;s mods depend on, and bump <code>meta.version</code> when you change it.</p>
+<h3 id="tutorial-7-an-activities-entry-and-wrapping-a-game-function">Tutorial 7 — An Activities entry and wrapping a game function</h3>
+<p>You learn: <code>m.activities.add</code>, <code>m.wrap</code>.</p>
+<pre><code class="language-js">// Tutorial 7 — an Activities entry, and changing how the game behaves with wrap().
+NABLOO.mod({ id: &quot;tut-wrap&quot;, name: &quot;Popup Logger&quot;, version: &quot;1.0.0&quot; }, (m) =&gt; {
+  m.activities.add({
+    id: &quot;meditate&quot;,
+    title: &quot;Meditate&quot;,
+    text: &quot;Calm your mind&quot;,
+    minAge: 10,
+    onClick: () =&gt; (m.game.addStat(&quot;Happiness&quot;, m.lib.rint(2, 6)), m.notice(&quot;Meditate&quot;, &quot;You feel calmer.&quot;, null, true)),
+  });
+
+  // wrap a game function: orig is the original. Call it (or don&#39;t), and change args or the result.
+  // Here we only watch: log every popup the game shows, then show it as normal.
+  m.wrap(&quot;notice&quot;, (orig, title, text, ...rest) =&gt; {
+    if (m.settings.get(&quot;logPopups&quot;)) m.log(&quot;popup:&quot;, title);
+    return orig(title, text, ...rest);
+  });
+  m.settings.add({ id: &quot;logPopups&quot;, type: &quot;toggle&quot;, title: &quot;Log popups&quot;, text: &quot;Print popup titles to the console&quot;, default: true });
+});
+</code></pre>
+<ul>
+<li><code>m.activities.add</code> puts a row at the top of <strong>Activities</strong>. Below <code>minAge</code> it&#39;s greyed out and shows &quot;Unlocks at age N&quot;.</li>
+<li><code>m.wrap(name, (orig, ...args) =&gt; …)</code> replaces a game function declared with <code>function</code> (examples: <code>notice</code>, <code>die</code>,
+<code>jCard</code>, <code>openMainMenu</code>). You decide whether to call <code>orig</code>. Wrappers stack, and unwind when your mod is switched off.
+Wrap with care: always pass the arguments on and return the original&#39;s result unless you mean to change it.</li>
+</ul>
+<hr>
+<h2 id="reference">Reference</h2>
+<h3 id="nabloo-top-level"><code>NABLOO</code> (top level)</h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>api</code>, <code>version</code></td>
+<td>API level (a number that only grows) and the library version string</td>
+</tr>
+<tr>
+<td><code>mod(meta, setup)</code></td>
+<td>Create a mod, returns its handle</td>
+</tr>
+<tr>
+<td><code>mods()</code></td>
+<td><code>[{ id, name, version, enabled }]</code></td>
+</tr>
+<tr>
+<td><code>get(id)</code> / <code>has(id)</code></td>
+<td>The handle of a loaded mod / whether it exists</td>
+</tr>
+<tr>
+<td><code>ready(fn)</code></td>
+<td>Run <code>fn</code> once the game is ready (runs at once if it already is)</td>
+</tr>
+<tr>
+<td><code>on(event, fn)</code> / <code>emit(event, data)</code></td>
+<td>Global event bus. Mods can emit their own events, e.g. <code>&quot;my-mod:thing&quot;</code></td>
+</tr>
+<tr>
+<td><code>wrap(name, fn)</code></td>
+<td>Wrap a game function outside a mod. Returns an unwrap function</td>
+</tr>
+<tr>
+<td><code>use(id)</code> / <code>whenMod(id, fn)</code></td>
+<td>Code another mod shared with <code>m.share</code></td>
+</tr>
+<tr>
+<td><code>exec(line)</code></td>
+<td>Run a console command, returns its text result</td>
+</tr>
+<tr>
+<td><code>commands()</code></td>
+<td><code>[{ name, mod, help }]</code></td>
+</tr>
+<tr>
+<td><code>inspect()</code></td>
+<td>Opens the Mod API screen</td>
+</tr>
+<tr>
+<td><code>require({ api: n })</code></td>
+<td>Throws if the game&#39;s API level is below <code>n</code>. Put it at the top of your mod</td>
+</tr>
+<tr>
+<td><code>game</code>, <code>ui</code>, <code>lib</code></td>
+<td>Same helpers as on the handle</td>
+</tr>
+</tbody></table>
+<h3 id="the-handle-m">The handle <code>m</code></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>m.meta</code>, <code>m.enabled</code></td>
+<td>The meta you passed, and whether it&#39;s currently on</td>
+</tr>
+<tr>
+<td><code>m.on(event, fn)</code></td>
+<td>Listen to a game event. Returns an unsubscribe function</td>
+</tr>
+<tr>
+<td><code>m.menu</code></td>
+<td><code>add({id,title,text,icon,order,onClick})</code> · <code>remove(id)</code></td>
+</tr>
+<tr>
+<td><code>m.activities</code></td>
+<td><code>add({id,title,text,icon,minAge,onClick})</code> · <code>remove(id)</code></td>
+</tr>
+<tr>
+<td><code>m.events</code></td>
+<td><code>add(eventDef)</code> — see below</td>
+</tr>
+<tr>
+<td><code>m.settings</code></td>
+<td><code>add(def)</code> · <code>get(id)</code> · <code>set(id, v)</code> · <code>open()</code></td>
+</tr>
+<tr>
+<td><code>m.stats</code></td>
+<td><code>define(def)</code> · <code>get</code> · <code>set</code> · <code>add</code> · <code>list()</code> · <code>open()</code></td>
+</tr>
+<tr>
+<td><code>m.inventory</code></td>
+<td><code>add(id,n)</code> · <code>remove(id,n)</code> · <code>count(id)</code> · <code>has(id,n)</code> · <code>list()</code> · <code>clear()</code></td>
+</tr>
+<tr>
+<td><code>m.achievements</code></td>
+<td><code>add(def)</code> · <code>unlock(id)</code> · <code>has(id)</code> · <code>list()</code> · <code>check()</code></td>
+</tr>
+<tr>
+<td><code>m.later(years, name, data)</code> · <code>m.onLater(name, fn)</code> · <code>m.every(years, fn)</code></td>
+<td>Time</td>
+</tr>
+<tr>
+<td><code>m.store</code></td>
+<td><code>get(key, default)</code> · <code>set</code> · <code>remove</code> · <code>keys()</code> — all lives</td>
+</tr>
+<tr>
+<td><code>m.life</code></td>
+<td><code>get(key, default)</code> · <code>set(key, value)</code> — this life</td>
+</tr>
+<tr>
+<td><code>m.defineState(name, fn)</code></td>
+<td>Your own boolean state</td>
+</tr>
+<tr>
+<td><code>m.is</code>, <code>m.has(...names)</code></td>
+<td>Boolean states</td>
+</tr>
+<tr>
+<td><code>m.wrap(name, fn)</code></td>
+<td>Wrap a game function (undone on switch-off)</td>
+</tr>
+<tr>
+<td><code>m.css(text)</code> · <code>m.timer(fn, ms, repeat?)</code> · <code>m.cleanup(fn)</code></td>
+<td>Things that get cleaned up for you</td>
+</tr>
+<tr>
+<td><code>m.command(name, fn, help)</code></td>
+<td>Console command: <code>fn(argsArray, rawLine)</code> returns text</td>
+</tr>
+<tr>
+<td><code>m.share(obj)</code></td>
+<td>Publish code for other mods</td>
+</tr>
+<tr>
+<td><code>m.say(html)</code> · <code>m.notice(...)</code> · <code>m.card(opts)</code></td>
+<td>Shortcuts to <code>game.*</code></td>
+</tr>
+<tr>
+<td><code>m.log(...)</code></td>
+<td><code>console.log</code> with your id in front</td>
+</tr>
+<tr>
+<td><code>m.game</code>, <code>m.ui</code>, <code>m.lib</code>, <code>m.api</code></td>
+<td>Helpers</td>
+</tr>
+<tr>
+<td><code>m.enable()</code> · <code>m.disable()</code> · <code>m.dispose()</code></td>
+<td>Manual control</td>
+</tr>
+</tbody></table>
+<h3 id="events">Events</h3>
+<p>Listen with <code>m.on(name, fn)</code>. <code>fn(data, name)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Data</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code></td>
+<td>–</td>
+<td>The game is ready</td>
+</tr>
+<tr>
+<td><code>beforeAge</code></td>
+<td><code>{ age }</code></td>
+<td>The age button was pressed, before the year passes</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td><code>{ age }</code></td>
+<td>A birthday happened</td>
+</tr>
+<tr>
+<td><code>life</code></td>
+<td><code>{ id }</code></td>
+<td>A new or loaded life started</td>
+</tr>
+<tr>
+<td><code>death</code></td>
+<td><code>{ age, cause }</code></td>
+<td>The player is dying (fires first, then the game continues)</td>
+</tr>
+<tr>
+<td><code>money</code></td>
+<td><code>{ from, to }</code></td>
+<td>Cash changed</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td><code>{ name, from, to }</code></td>
+<td>Happiness, Health, Smarts or Looks changed</td>
+</tr>
+<tr>
+<td><code>state</code> · <code>state:&lt;name&gt;</code></td>
+<td><code>{ name, value }</code> · <code>{ value }</code></td>
+<td>A <a href="#boolean-states">boolean state</a> flipped</td>
+</tr>
+<tr>
+<td><code>render</code></td>
+<td>–</td>
+<td>The main stats were redrawn</td>
+</tr>
+<tr>
+<td><code>menu</code> · <code>activities</code></td>
+<td>–</td>
+<td>Main Menu / Activities finished drawing</td>
+</tr>
+<tr>
+<td><code>screen</code></td>
+<td><code>{ title }</code></td>
+<td>A <code>ui.screen</code> opened</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td><code>{ id, choice }</code></td>
+<td>The player answered a mod life event</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td><code>{ mod, id, count, delta }</code></td>
+<td>An inventory changed</td>
+</tr>
+<tr>
+<td><code>modstat</code></td>
+<td><code>{ mod, id, from, to }</code></td>
+<td>A custom stat changed</td>
+</tr>
+<tr>
+<td><code>achievement</code></td>
+<td><code>{ mod, id }</code></td>
+<td>An achievement unlocked</td>
+</tr>
+<tr>
+<td><code>setting</code></td>
+<td><code>{ mod, id, value, old }</code></td>
+<td>A setting changed</td>
+</tr>
+<tr>
+<td><code>modLoaded</code></td>
+<td><code>{ id }</code></td>
+<td>A mod finished its setup</td>
+</tr>
+</tbody></table>
+<p><code>money</code> / <code>stat</code> / <code>state</code> events are checked whenever the game redraws its stats, so several quick changes may arrive as one.</p>
+<h3 id="life-event-definition">Life event definition</h3>
+<pre><code class="language-js">m.events.add({
+  id: &quot;…&quot;,                // unique in your mod
+  title: &quot;…&quot;,
+  text: &quot;…&quot;,              // string or (ctx) =&gt; string
+  tag: &quot;Event&quot;, icon: &quot;emoji/1f45b.png&quot;, brick: false, green: false,
+  minAge: 0, maxAge: 120,
+  chance: 0.15,           // 0–1 per birthday, or ({state, age}) =&gt; 0–1
+  when: ({ state, age }) =&gt; true,
+  once: true,
+  choices: [{ label, effect: { money, stats }, log, result, run(ctx), when(ctx) }],
+});
+</code></pre>
+<p>Without <code>choices</code> the event shows a single OK button.</p>
+<h3 id="settings-definition">Settings definition</h3>
+<pre><code class="language-js">m.settings.add({ id, type: &quot;toggle&quot; | &quot;number&quot; | &quot;choice&quot; | &quot;text&quot;, title, text, default,
+                 min, max,                        // number
+                 options: [&quot;a&quot;, &quot;b&quot;] /* or [{ value, label }] */,   // choice
+                 onChange: (value, old) =&gt; {} });
+</code></pre>
+<p>Tapping a toggle flips it, a choice cycles to the next option, number/text open an input dialog.</p>
+<h3 id="custom-stat-and-achievement-definitions">Custom stat and achievement definitions</h3>
+<pre><code class="language-js">m.stats.define({ id, name, start: 50, min: 0, max: 100, color: &quot;#a855f7&quot; });
+m.achievements.add({ id, title, text, when: ({ state, age, is }) =&gt; bool });   // omit `when` to unlock by hand
+</code></pre>
+<h3 id="game"><code>game</code></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>state</code></td>
+<td>The raw game state (read freely, change carefully)</td>
+</tr>
+<tr>
+<td><code>age</code>, <code>alive</code>, <code>money</code></td>
+<td>Shortcuts</td>
+</tr>
+<tr>
+<td><code>player</code></td>
+<td><code>{ first, last, age, gender, country, city, money, era }</code></td>
+</tr>
+<tr>
+<td><code>family</code>, <code>children</code>, <code>spouse</code></td>
+<td>People data from the save</td>
+</tr>
+<tr>
+<td><code>addMoney(n, why?)</code> · <code>setMoney(n)</code></td>
+<td>Change cash (stats redraw automatically)</td>
+</tr>
+<tr>
+<td><code>stat(name)</code> · <code>addStat(name, d)</code> · <code>setStat(name, v)</code></td>
+<td><code>Happiness</code>, <code>Health</code>, <code>Smarts</code>, <code>Looks</code>, clamped 0–100</td>
+</tr>
+<tr>
+<td><code>refresh()</code></td>
+<td>Redraw the stats</td>
+</tr>
+<tr>
+<td><code>say(html)</code></td>
+<td>Add a life log line</td>
+</tr>
+<tr>
+<td><code>notice(title, text, onOk, force)</code></td>
+<td>Game popup</td>
+</tr>
+<tr>
+<td><code>card({ tag, title, lead, iconSrc, choices:[[label, fn]], rows, ok, close, green, brick })</code></td>
+<td>Event card with choices</td>
+</tr>
+<tr>
+<td><code>confirm(title, text, onYes)</code></td>
+<td>The game&#39;s yes/cancel dialog</td>
+</tr>
+<tr>
+<td><code>play(sound)</code></td>
+<td>A game sound name such as <code>&quot;choice&quot;</code></td>
+</tr>
+<tr>
+<td><code>unlockAchievement(name, text)</code></td>
+<td>Show the achievement banner</td>
+</tr>
+<tr>
+<td><code>save()</code></td>
+<td>Save the life now (returns a promise)</td>
+</tr>
+<tr>
+<td><code>whenClear(fn)</code></td>
+<td>Run <code>fn</code> once no popup is open</td>
+</tr>
+<tr>
+<td><code>ageUp()</code></td>
+<td>Press the age button</td>
+</tr>
+<tr>
+<td><code>is</code>, <code>flags()</code>, <code>has(...)</code>, <code>defineState(name, fn)</code></td>
+<td>States</td>
+</tr>
+</tbody></table>
+<h3 id="boolean-states">Boolean states</h3>
+<p><code>game.is.&lt;name&gt;</code> (also <code>m.is.&lt;name&gt;</code>) are read-only getters that always give <code>true</code> or <code>false</code>. <code>m.has(&quot;rich&quot;, &quot;married&quot;)</code> is
+true only if <strong>all</strong> listed states are true. <code>game.flags()</code> returns every state as one object.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>States</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Life</td>
+<td><code>alive</code> <code>dead</code> <code>baby</code> (&lt;2) <code>toddler</code> (2–4) <code>child</code> (&lt;13) <code>teen</code> (13–17) <code>adult</code> (18+) <code>youngAdult</code> (18–29) <code>middleAged</code> (40–64) <code>senior</code> (65+) <code>elderly</code> (80+) <code>centenarian</code> (100+) <code>male</code> <code>female</code> <code>oldEra</code> (1800s)</td>
+</tr>
+<tr>
+<td>School / work</td>
+<td><code>student</code> <code>inCollege</code> <code>hasDegree</code> <code>employed</code> <code>unemployed</code> <code>retired</code> <code>inMilitary</code></td>
+</tr>
+<tr>
+<td>Money</td>
+<td><code>broke</code> (&lt;$100) <code>inDebt</code> <code>wellOff</code> ($100K+) <code>rich</code> / <code>millionaire</code> ($1M+) <code>multiMillionaire</code> ($10M+) <code>billionaire</code> <code>homeless</code> <code>ownsBusiness</code> <code>hasCar</code> <code>hasLicense</code></td>
+</tr>
+<tr>
+<td>People</td>
+<td><code>married</code> <code>single</code> <code>hasExes</code> <code>hasKids</code> <code>hasPets</code> <code>royal</code> <code>famous</code></td>
+</tr>
+<tr>
+<td>Trouble</td>
+<td><code>inPrison</code> <code>hasRecord</code> <code>felon</code> <code>inCartel</code> <code>inMafia</code> <code>inPolitics</code> <code>addicted</code></td>
+</tr>
+<tr>
+<td>Stats</td>
+<td><code>happy</code> (80+) <code>depressed</code> (&lt;20) <code>healthy</code> (80+) <code>sick</code> (&lt;30) <code>dying</code> (&lt;10) <code>smart</code> (80+) <code>genius</code> (95+) <code>dumb</code> (&lt;20) <code>attractive</code> (80+) <code>ugly</code> (&lt;20)</td>
+</tr>
+</tbody></table>
+<p>A few states read game data whose exact shape can vary (<code>student</code>, <code>inMilitary</code>, <code>inPolitics</code>). Treat them as good hints,
+and test them in your game version before depending on them for something important.</p>
+<p>Your own state: <code>m.defineState(&quot;cursed&quot;, (s) =&gt; !!s.modData?.[&quot;my-mod&quot;]?.cursed)</code>.</p>
+<h3 id="ui"><code>ui</code></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>screen({ title, sub, back, sections })</code></td>
+<td>Full themed screen. <code>sections: [{ title, rows: [{ id, icon, title, text, onClick, disabled, chev }], html }]</code>. <code>back</code> is the back-button handler (default: close)</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Close the screen</td>
+</tr>
+<tr>
+<td><code>toast(text, ms)</code></td>
+<td>Small message that fades</td>
+</tr>
+<tr>
+<td><code>ask({ title, text, buttons, input })</code></td>
+<td>Dialog → <code>Promise&lt;{ index, label, value } | null&gt;</code></td>
+</tr>
+<tr>
+<td><code>yesNo(title, text, yes?, no?)</code></td>
+<td>→ <code>Promise&lt;boolean&gt;</code></td>
+</tr>
+<tr>
+<td><code>prompt(title, text, value?, type?)</code></td>
+<td>→ <code>Promise&lt;string | null&gt;</code> (<code>type</code> can be <code>&quot;number&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>choose(title, text, labels)</code></td>
+<td>→ <code>Promise&lt;index | -1&gt;</code></td>
+</tr>
+<tr>
+<td><code>bar(0–100, color?)</code></td>
+<td>HTML for a progress bar</td>
+</tr>
+<tr>
+<td><code>css(text, id?)</code></td>
+<td>Add a <code>&lt;style&gt;</code> (use <code>m.css</code> inside a mod so it&#39;s cleaned up)</td>
+</tr>
+</tbody></table>
+<p>All text passed to <code>screen</code> rows is HTML-escaped for you. <code>sections[].html</code> is <strong>not</strong>: escape it yourself.</p>
+<h3 id="lib"><code>lib</code></h3>
+<p><code>rint(a, b)</code> · <code>chance(p)</code> · <code>pick(array)</code> · <code>weighted(items, weightFnOrKey)</code> · <code>shuffle(array)</code> · <code>seed(str)</code> (a repeatable random
+function) · <code>clamp(v, lo, hi)</code> · <code>usd(n)</code> (&quot;$1,234&quot;) · <code>compact(n)</code> (&quot;$2.5M&quot;) · <code>ordinal(n)</code> (&quot;22nd&quot;) · <code>plural(n, &quot;item&quot;, &quot;items&quot;?)</code> ·
+<code>tpl(&quot;Hi {first}, {a.b}&quot;, vars)</code> · <code>uid()</code> · <code>esc(text)</code>.</p>
+<h3 id="console-commands">Console commands</h3>
+<p>From the browser console: <code>NABLOO.exec(&quot;help&quot;)</code>.
+Built in: <code>help</code> · <code>money [n]</code> · <code>stat &lt;Name&gt; [v]</code> · <code>age [n]</code> · <code>flags</code> · <code>mods</code>. Add your own with <code>m.command</code>.</p>
+<hr>
+<h2 id="recipes">Recipes</h2>
+<p><strong>Do something only once per life</strong></p>
+<pre><code class="language-js">if (!m.life.get(&quot;done&quot;)) { m.life.set(&quot;done&quot;, true); /* … */ }
+</code></pre>
+<p><strong>Count something across all lives</strong></p>
+<pre><code class="language-js">m.store.set(&quot;runs&quot;, m.store.get(&quot;runs&quot;, 0) + 1);
+</code></pre>
+<p><strong>Weighted random outcome</strong></p>
+<pre><code class="language-js">const r = m.lib.weighted([{ t: &quot;win&quot;, w: 1 }, { t: &quot;lose&quot;, w: 3 }], &quot;w&quot;);
+</code></pre>
+<p><strong>Confirm before spending</strong></p>
+<pre><code class="language-js">if (await m.ui.yesNo(&quot;Buy it?&quot;, `This costs ${m.lib.usd(500)}.`)) m.game.addMoney(-500);
+</code></pre>
+<p>(Put <code>async</code> before the function that uses <code>await</code>.)</p>
+<p><strong>React to a specific milestone</strong></p>
+<pre><code class="language-js">m.on(&quot;state:millionaire&quot;, ({ value }) =&gt; value &amp;&amp; m.say(&quot;&lt;b&gt;I made my first million.&lt;/b&gt;&quot;));
+</code></pre>
+<p><strong>Run code once the game has loaded even outside a mod</strong></p>
+<pre><code class="language-js">NABLOO.ready(() =&gt; console.log(&quot;game is up&quot;));
+</code></pre>
+<p><strong>Add your own styling</strong></p>
+<pre><code class="language-js">m.css(&quot;.my-badge{background:var(--blue);color:#fff;border-radius:8px;padding:2px 6px}&quot;);
+</code></pre>
+<p>The game exposes theme variables such as <code>--blue</code>, <code>--green</code>, <code>--red</code>; dark mode adds <code>.phone.dark</code>.</p>
+<p><strong>Show a custom screen and come back to the menu</strong></p>
+<pre><code class="language-js">m.api.ui.screen({ title: &quot;MY SCREEN&quot;, back: () =&gt; openMainMenu(), sections: [] });
+</code></pre>
+<p><strong>Make a mod optional for another mod</strong></p>
+<pre><code class="language-js">if (NABLOO.has(&quot;some-mod&quot;)) NABLOO.whenMod(&quot;some-mod&quot;, (lib) =&gt; lib.doThing());
+</code></pre>
+<hr>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely cause and fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NABLOO is not defined</code></td>
+<td>The API isn&#39;t loaded. Add <code>nabloo-mod-api.standalone.js</code> first.</td>
+</tr>
+<tr>
+<td>I edited my mod but nothing changed</td>
+<td>Custom Mod Sources stores a snapshot. Remove the mod and add the file again.</td>
+</tr>
+<tr>
+<td>Menu row doesn&#39;t appear</td>
+<td>Rows are drawn when the Main Menu opens: close and reopen it. Check the id is unique.</td>
+</tr>
+<tr>
+<td>Row appears twice</td>
+<td>Two copies of the mod are loaded, or you called <code>menu.add</code> outside <code>setup</code>.</td>
+</tr>
+<tr>
+<td>A life event never shows</td>
+<td>Only one mod event shows per birthday, each only once per life. Lower <code>minAge</code>, raise <code>chance</code>, or set <code>once: false</code> while testing.</td>
+</tr>
+<tr>
+<td><code>m.is.something</code> is always <code>false</code></td>
+<td>There is no life loaded yet, or the state depends on data your game version doesn&#39;t store. Check <code>NABLOO.exec(&quot;flags&quot;)</code>.</td>
+</tr>
+<tr>
+<td><code>m.wrap(&quot;x&quot;, …)</code> warns &quot;not a game function&quot;</td>
+<td>Only functions declared with <code>function</code> can be wrapped. Constants such as <code>say</code> cannot: use <code>game.*</code>.</td>
+</tr>
+<tr>
+<td>My data disappeared</td>
+<td><code>m.life</code> data belongs to one life. Use <code>m.store</code> for things that outlive a life.</td>
+</tr>
+<tr>
+<td>Something throws</td>
+<td>Errors in listeners are caught and logged as <code>[NABLOO] …</code>: open the browser console to read them.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="good-practice">Good practice</h2>
+<ul>
+<li><strong>Everything inside <code>setup</code>.</strong> That&#39;s what lets the player switch your mod off and on.</li>
+<li><strong>Use <code>m.*</code> helpers</strong> rather than raw <code>addEventListener</code>, <code>setTimeout</code>, <code>document.head.append</code>: they&#39;re cleaned up for you.</li>
+<li><strong>Escape text</strong> you didn&#39;t write (names from the save, text from players) with <code>m.lib.esc()</code> before putting it in HTML.</li>
+<li><strong>Keep saved data small.</strong> <code>m.life</code> and <code>m.store</code> go to localStorage/IndexedDB-backed saves.</li>
+<li><strong>Don&#39;t depend on game internals.</strong> If the API doesn&#39;t cover something you need, open an issue: it&#39;s better to add it here than to break on the next game update.</li>
+<li><strong>Pick a unique id</strong> (<code>yourname-modname</code>) so you don&#39;t clash with other mods.</li>
+<li><strong>Version your mod</strong> and use <code>meta.migrate</code> to upgrade saved data.</li>
+<li><strong>Call <code>NABLOO.require({ api: 1 })</code></strong> at the top of mods that need a given API level.</li>
+</ul>
+<h2 id="compatibility-and-versioning">Compatibility and versioning</h2>
+<p><code>NABLOO.api</code> is the API level. It only goes up, and existing features aren&#39;t removed within a level. <code>NABLOO.version</code> is the
+library version (semver). Mods written for level 1 will keep working on higher levels.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mod-api.js</code></td>
+<td>The API</td>
+</tr>
+<tr>
+<td><code>nabloo-mod-api.standalone.js</code></td>
+<td>Same API as a mod file: add it first in <strong>Main Menu → Custom Mod Sources</strong></td>
+</tr>
+<tr>
+<td><code>examples/01…07-*.js</code></td>
+<td>The seven tutorial mods above, ready to load</td>
+</tr>
+<tr>
+<td><code>examples/example-api-mod.js</code></td>
+<td>Two compact example mods that touch most of the API</td>
+</tr>
+</tbody></table>
+<p>Mods are run with full access to the page. Only load code you trust.</p>
+</article></div></main><footer>NaBlooLife dev hub · <a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Overhaul">Game repo</a> · <a href="https://github.com/LordCrazyerOfLife/NaBlooLife-Modding-API">API repo</a> · Mods run with full access to the page: only load code you trust.</footer><script src="../assets/site.js"></script></body></html>
